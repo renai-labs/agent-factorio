@@ -1,6 +1,7 @@
 # The role the template sync workflow (templates.yml) assumes through GitHub's OIDC token. Only jobs
 # in this repository's GitHub environment get it, so pull requests, forks among them, never do. It can
-# only replace templates/catalog.json in the assets bucket.
+# only replace templates/catalog.json and write template covers under templates/covers/ in the assets
+# bucket.
 
 data "aws_iam_openid_connect_provider" "github" {
   url = "https://token.actions.githubusercontent.com"
@@ -40,6 +41,12 @@ data "aws_iam_policy_document" "template_sync" {
     sid       = "PutTemplateCatalog"
     actions   = ["s3:PutObject"]
     resources = ["arn:aws:s3:::${var.assets_bucket}/templates/catalog.json"]
+  }
+
+  statement {
+    sid       = "PutTemplateCovers"
+    actions   = ["s3:PutObject"]
+    resources = ["arn:aws:s3:::${var.assets_bucket}/templates/covers/*"]
   }
 }
 

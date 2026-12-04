@@ -1,7 +1,7 @@
 name: Sync templates
 
-# Compiles templates/ on main and replaces templates/catalog.json in the assets bucket, which Ren
-# reads. The job runs in the catalog environment: only it can assume the template sync role
+# Compiles templates/ on main, uploads each template's cover to templates/covers/ and replaces
+# templates/catalog.json in the assets bucket, which Ren reads. The job runs in the catalog environment: only it can assume the template sync role
 # (infra/aws). Setup: infra/aws/README.md.
 
 on:
@@ -48,13 +48,23 @@ jobs:
         run: |
           bun install --frozen-lockfile
           (cd ren && bun install --frozen-lockfile)
-          bun scripts/compile-templates.ts --out "$RUNNER_TEMP/catalog.json"
+          bun scripts/compile-templates.ts --out "$RUNNER_TEMP/catalog.json" --covers "$RUNNER_TEMP/covers"
 
       - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
         with:
           role-to-assume: ${{ secrets.AWS_TEMPLATE_SYNC_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
           mask-aws-account-id: true
+
+      # A cover's name holds a hash of its bytes, so the covers go up first and never change: the
+      # catalog that points at them never names a missing file.
+      - name: Upload covers
+        env:
+          ASSETS_BUCKET: ${{ vars.ASSETS_BUCKET }}
+        run: |
+          if [ -d "$RUNNER_TEMP/covers" ]; then
+            aws s3 cp "$RUNNER_TEMP/covers" "s3://$ASSETS_BUCKET/templates/covers/" --recursive --cache-control 'public, max-age=31536000, immutable'
+          fi
 
       - name: Upload catalog
         env:

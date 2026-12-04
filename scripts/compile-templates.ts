@@ -1,5 +1,6 @@
 import { isUtf8 } from "node:buffer"
-import { lstat, readdir, readFile } from "node:fs/promises"
+import { createHash } from "node:crypto"
+import { lstat, mkdir, readdir, readFile, writeFile } from "node:fs/promises"
 import { join, resolve } from "node:path"
 import { parseArgs } from "node:util"
 import yaml from "js-yaml"
@@ -14,7 +15,7 @@ const { InfraFolder } = await import(join(ren, "packages/cli/src/infra/folder.ts
 const strict = { onExcessProperty: "error", errors: "all" } as const
 const decodeSlug = Schema.decodeUnknownSync(Primitive.Slug)
 const decodeListing = Schema.decodeUnknownSync(Template.Listing.mapFields((fields: typeof Template.Listing.fields) => ({
-  ...Struct.omit(fields, ["body"]),
+  ...Struct.omit(fields, ["body", "image"]),
   useCases: Schema.optionalKey(Schema.Array(Primitive.Slug)),
 })), strict)
 const decodeTask = Schema.decodeUnknownSync(Schema.Struct({ title: Schema.NonEmptyString, agent: Primitive.Slug }), strict)
@@ -32,6 +33,29 @@ async function text(path: string) {
   return data.toString("utf8")
 }
 
+const coverTypes = ["png", "jpg", "webp", "svg"]
+const assets = (process.env.TEMPLATE_ASSETS_URL ?? "https://cdn.useren.ai").replace(/\/+$/u, "")
+const args = parseArgs({ options: { out: { type: "string" }, covers: { type: "string" } } })
+
+async function cover(slug: string, listingDir: string) {
+  const files = (await readdir(listingDir)).filter((name) => name.startsWith("cover."))
+  if (files.length > 1) throw new Error(`${slug}: listing holds one cover, found ${files.join(", ")}`)
+  const name = files[0]
+  if (!name) return undefined
+  const extension = name.slice("cover.".length)
+  if (!coverTypes.includes(extension)) throw new Error(`${slug}: a cover is ${coverTypes.map((type) => `cover.${type}`).join(", ")}`)
+  const path = join(listingDir, name)
+  const stat = await lstat(path)
+  if (!stat.isFile() || stat.size > 2 * 1024 * 1024) throw new Error(`${slug}: ${name} must be a regular file under 2 MiB`)
+  const data = await readFile(path)
+  const file = `${slug}-${createHash("sha256").update(data).digest("hex").slice(0, 12)}.${extension}`
+  if (args.values.covers) {
+    await mkdir(args.values.covers, { recursive: true })
+    await writeFile(join(args.values.covers, file), data)
+  }
+  return `${assets}/templates/covers/${file}`
+}
+
 const templates = []
 const source = join(root, "templates")
 for (const entry of (await readdir(source, { withFileTypes: true })).sort((a,b) => a.name.localeCompare(b.name))) {
@@ -42,6 +66,10 @@ for (const entry of (await readdir(source, { withFileTypes: true })).sort((a,b) 
     if (!child.isDirectory() || !["space", "listing", "onboarding"].includes(child.name)) throw new Error(`Unexpected template entry: ${slug}/${child.name}`)
   }
   const listingDir = join(dir, "listing")
+  for (const name of await readdir(listingDir)) {
+    if (!["listing.yaml", "page.mdx"].includes(name) && !name.startsWith("cover.")) throw new Error(`Unexpected listing file: ${slug}/listing/${name}`)
+  }
+  const image = await cover(slug, listingDir)
   const meta = decodeListing(yaml.safeLoad(await text(join(listingDir, "listing.yaml"))) ?? {})
   const page = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/u.exec(await text(join(listingDir, "page.mdx")))
   if (!page) throw new Error(`${slug}: page.mdx needs YAML frontmatter`)
@@ -66,11 +94,15 @@ for (const entry of (await readdir(source, { withFileTypes: true })).sort((a,b) 
     name: header.title,
     description: header.description,
     fragment: Schema.encodeSync(Template.Fragment)(result.fragment),
-    listing: { body: [header.longDescription, page[2]?.trim()].filter(Boolean).join("\n\n") || null, categories: groups, examplePrompts: meta.examplePrompts },
+    listing: {
+      body: [header.longDescription, page[2]?.trim()].filter(Boolean).join("\n\n") || null,
+      categories: groups,
+      examplePrompts: meta.examplePrompts,
+      ...(image && { image }),
+    },
     onboarding,
   })
   templates.push(Schema.encodeSync(Template.Entry)(compiled))
 }
-const args = parseArgs({ options: { out: {type: "string"} } })
 if (args.values.out) await Bun.write(args.values.out, JSON.stringify({ templates }))
 console.log(`ok: ${templates.length} templates`)

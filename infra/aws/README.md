@@ -4,10 +4,10 @@ Terraform for the role that publishes the template catalog.
 
 | File      | Contents                                                                                           |
 | --------- | -------------------------------------------------------------------------------------------------- |
-| `main.tf` | The template sync role: the sync workflow (`templates.yml`) replaces `templates/catalog.json` in the assets bucket |
+| `main.tf` | The template sync role: the sync workflow (`templates.yml`) writes covers under `templates/covers/` and replaces `templates/catalog.json` in the assets bucket |
 
 ```
-templates.yml (environment catalog) ──OIDC──▶ agent-factorio-template-sync role ──s3 cp──▶ assets bucket templates/catalog.json ──▶ cdn.useren.ai ──▶ Ren
+templates.yml (environment catalog) ──OIDC──▶ agent-factorio-template-sync role ──s3 cp──▶ assets bucket templates/covers/*, templates/catalog.json ──▶ cdn.useren.ai ──▶ Ren
 ```
 
 ## Rules

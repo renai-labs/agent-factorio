@@ -9,7 +9,8 @@ Templates for [Ren](https://useren.ai). Each template adds agents, a factory, sc
 templates/<slug>/
   space/                       native Ren space files: space.yaml, agents/, channels.yaml, schedules.yaml, webhooks.yaml, memory/
     apps/<slug>/               a custom app: app.yaml and skills/<slug>/SKILL.md, no MCPs or credentials
-  listing/                     listing.yaml (useCases, categories, examplePrompts) and page.mdx (title, description, body)
+  listing/                     listing.yaml (useCases, categories, examplePrompts), page.mdx (title, description, body)
+                               and an optional cover: cover.svg, .png, .jpg or .webp, under 2 MiB, 4:3
   onboarding/<slug>.md         a task for an agent: title and agent in frontmatter, then what to ask and how to apply it
 ```
 
@@ -28,4 +29,4 @@ REN_REPO=../ren bun scripts/compile-templates.ts --out catalog.json
 
 ## Sync
 
-A push to `main` compiles the templates and replaces `templates/catalog.json` in Ren's assets bucket (`templates.yml`). Ren reads that file. A failed sync keeps the last good catalog. Removing a template removes its listing on the next sync, and leaves installed resources alone. Setup: `infra/aws/README.md`.
+A push to `main` compiles the templates, uploads each cover to `templates/covers/<slug>-<hash>.<ext>` and replaces `templates/catalog.json` in Ren's assets bucket (`templates.yml`). Ren reads that file; each listing's `image` is its cover's URL on `cdn.useren.ai`. A changed cover gets a new name, so a cached old one never shows. A failed sync keeps the last good catalog. Removing a template removes its listing on the next sync, and leaves installed resources alone. Setup: `infra/aws/README.md`.
