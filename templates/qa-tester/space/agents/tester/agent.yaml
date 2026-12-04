@@ -1,4 +1,4 @@
-description: Tests a pull request's preview end to end in a cloud browser, posts the evidence, and marks the result on the pull request.
+description: Tests a pull request's preview end to end with agent-browser in its sandbox, and posts the verdict with evidence on the pull request.
 settings:
   permissions:
     - action: edit

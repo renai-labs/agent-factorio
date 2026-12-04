@@ -1,6 +1,6 @@
 ---
 name: e2e-check
-description: Tests a pull request's change in its preview deployment with a cloud browser, and posts the verdict and evidence on the pull request.
+description: Tests a pull request's change in its preview deployment with agent-browser, and posts the verdict and evidence on the pull request.
 ---
 
 # End-to-end check
@@ -11,7 +11,11 @@ Test only the preview deployment, with the test login from space memory. Never u
 
 ## Check
 
-Use the Browser app. Keep to the flows that the pull request changes, and the flows next to them.
+Drive the preview with `agent-browser` from your sandbox's shell. Before its first use in a run, run `agent-browser skills get core` and follow it: it matches the installed version. Use your own `--session`, so other runs keep theirs.
+
+The loop: `agent-browser open <url>`, then `agent-browser snapshot -i` for the elements and their refs, then act on a ref (`click @e3`, `fill @e5 "text"`), then take a new snapshot to check the result. Refs change after a page changes. `agent-browser screenshot <file>` captures a state, `agent-browser record` a flow, and `agent-browser console` and `agent-browser errors` show what the page logged.
+
+Keep to the flows that the pull request changes, and the flows next to them.
 
 - Check the promised behavior first.
 - Then check likely misuse, empty states and error states.
@@ -41,7 +45,5 @@ Post one comment on the pull request that starts with `<!-- ren-qa -->`. Edit it
 | --- | --- |
 | <state, at most 8 words> | ![<state>](<url>) |
 ```
-
-Then set a commit status on the tested commit, with the comment's link: context `signoff/qa`, state `success`, `failure` or `error`, and a description of at most 140 characters. Use `error` for a blocked check.
 
 If an image upload fails, say so in one line. It does not change the verdict.

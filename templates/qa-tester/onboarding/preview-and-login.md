@@ -9,4 +9,4 @@ Ask the owner two questions:
 
 Save the pattern and the test login in space memory, in `memory.md`. Tell the owner that everyone in the space can read memory, so the account must be one made only for testing.
 
-Open the example preview with the Browser app and sign in, to check both. Tell the owner the result in one sentence. Mark this task done.
+Open the example preview with `agent-browser` in your sandbox and sign in, to check both. Before its first use, run `agent-browser skills get core` and follow it. Tell the owner the result in one sentence. Mark this task done.

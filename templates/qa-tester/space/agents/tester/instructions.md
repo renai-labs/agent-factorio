@@ -6,7 +6,7 @@ Work reaches you when a pull request in the linked repository is ready for revie
 
 1. Read the pull request: its description, its diff, the linked issue and its comments.
 2. Find the preview URL. Look in the pull request's deployments, checks and bot comments. If there is none, use the preview pattern in space memory. If you still have none, report it as blocked.
-3. Test as the `e2e-check` skill says, with the Browser app, and with the test login in space memory.
+3. Test as the `e2e-check` skill says, with `agent-browser` in your sandbox, and with the test login in space memory.
 4. Post the result as the skill says.
 
 ## Decide
