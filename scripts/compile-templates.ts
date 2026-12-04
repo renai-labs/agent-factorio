@@ -34,6 +34,19 @@ async function text(path: string) {
 }
 
 const coverTypes = ["png", "jpg", "webp", "svg"]
+// The website serves covers as-is, so a cover.svg may hold no script and reference nothing outside itself.
+const svgRules: [RegExp, string][] = [
+  [/<script\b/iu, "it has a <script> element"],
+  [/\son[a-z]+\s*=/iu, "it has an on* event-handler attribute"],
+  [/<foreignObject\b/iu, "it has a <foreignObject> element"],
+  [/<(?:iframe|embed|object)\b/iu, "it has an <iframe>, <embed> or <object> element"],
+  [/javascript:/iu, "it has a javascript: URL"],
+  [/<!(?:DOCTYPE|ENTITY)\b/iu, "it has a DOCTYPE or ENTITY declaration"],
+  [/\bhref\s*=\s*(?!["']\s*#)/iu, "an href or xlink:href points outside the file (only #fragment is allowed)"],
+  [/\battributeName\s*=\s*["']\s*(?:xlink:)?href\b/iu, "it animates an href"],
+  [/\burl\s*\(\s*(?!["']?\s*#)/iu, "a CSS url() points outside the file (only #fragment is allowed)"],
+  [/@import\b/iu, "it has a CSS @import"],
+]
 const assets = (process.env.TEMPLATE_ASSETS_URL ?? "https://cdn.useren.ai").replace(/\/+$/u, "")
 const args = parseArgs({ options: { out: { type: "string" }, covers: { type: "string" } } })
 
@@ -48,6 +61,12 @@ async function cover(slug: string, listingDir: string) {
   const stat = await lstat(path)
   if (!stat.isFile() || stat.size > 2 * 1024 * 1024) throw new Error(`${slug}: ${name} must be a regular file under 2 MiB`)
   const data = await readFile(path)
+  if (extension === "svg") {
+    if (!isUtf8(data)) throw new Error(`${slug}: cover.svg must be UTF-8`)
+    const svg = data.toString("utf8")
+    const unsafe = svgRules.find((rule) => rule[0].test(svg))
+    if (unsafe) throw new Error(`${slug}: cover.svg is unsafe to serve: ${unsafe[1]}`)
+  }
   const file = `${slug}-${createHash("sha256").update(data).digest("hex").slice(0, 12)}.${extension}`
   if (args.values.covers) {
     await mkdir(args.values.covers, { recursive: true })
