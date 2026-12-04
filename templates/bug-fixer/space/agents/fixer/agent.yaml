@@ -8,5 +8,8 @@ settings:
       resource: git push*-f *
       effect: deny
     - action: bash
+      resource: git push*-f
+      effect: deny
+    - action: bash
       resource: gh pr merge*
       effect: deny
