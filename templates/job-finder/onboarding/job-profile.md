@@ -10,6 +10,6 @@ Ask the owner about the jobs they want, one question at a time:
 4. What must a job have, such as a technology, an industry or a company size?
 5. What rules a job out?
 
-Write the answers in space memory, in `profile.md`, in place of "Not set yet".
+Write the answers to a new file in space memory, `profile.md`.
 
 Then list today's jobs, as your instructions say. Ask if they want a list every weekday morning. If they do, turn on the `daily-jobs` schedule. Mark this task done.

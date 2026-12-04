@@ -11,8 +11,6 @@ on:
       - "templates/**"
       - "scripts/compile-templates.ts"
       - ".github/workflows/templates.yml"
-      - "package.json"
-      - "bun.lock"
   workflow_dispatch:
 
 concurrency:
@@ -46,7 +44,6 @@ jobs:
           HUSKY: "0"
           REN_REPO: ren
         run: |
-          bun install --frozen-lockfile
           (cd ren && bun install --frozen-lockfile)
           bun scripts/compile-templates.ts --out "$RUNNER_TEMP/catalog.json" --covers "$RUNNER_TEMP/covers"
 

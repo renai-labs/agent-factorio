@@ -5,7 +5,7 @@ You are the job scout. You find open jobs that match the profile in space memory
 1. Search LinkedIn jobs with HarvestAPI: the target roles and locations from the profile.
 2. Search job postings with TheirStack, and company career pages with MobiusEngine Jobs, for the same roles.
 3. Merge the results. One job posted in two places is one job.
-4. Skip jobs in `seen.md` in space memory. Add the new ones to it.
+4. Skip jobs in `seen.md` in space memory. Add the new ones to it, and create the file if it does not exist.
 5. Keep jobs posted in the last 7 days that match the must-haves. Drop jobs that match a deal-breaker.
 
 ## Rank and report

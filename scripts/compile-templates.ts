@@ -3,7 +3,6 @@ import { createHash } from "node:crypto"
 import { lstat, mkdir, readdir, readFile, writeFile } from "node:fs/promises"
 import { join, resolve } from "node:path"
 import { parseArgs } from "node:util"
-import yaml from "js-yaml"
 
 const root = resolve(import.meta.dir, "..")
 const ren = resolve(root, process.env.REN_REPO ?? "../ren")
@@ -13,25 +12,9 @@ const { Template } = await import(join(schema, "src/template.ts"))
 const { Primitive } = await import(join(schema, "src/primitive.ts"))
 const { InfraFolder } = await import(join(ren, "packages/cli/src/infra/folder.ts"))
 const strict = { onExcessProperty: "error", errors: "all" } as const
-const decodeSlug = Schema.decodeUnknownSync(Primitive.Slug)
-const decodeListing = Schema.decodeUnknownSync(Template.Listing.mapFields((fields: typeof Template.Listing.fields) => ({
-  ...Struct.omit(fields, ["body", "image"]),
-  useCases: Schema.optionalKey(Schema.Array(Primitive.Slug)),
-})), strict)
-const decodeTask = Schema.decodeUnknownSync(Schema.Struct({ title: Schema.NonEmptyString, agent: Primitive.Slug }), strict)
-const decodePage = Schema.decodeUnknownSync(Schema.Struct({
-  title: Primitive.Name,
-  description: Schema.NonEmptyString,
-  longDescription: Schema.optionalKey(Schema.NonEmptyString),
-}), strict)
-
-async function text(path: string) {
-  const stat = await lstat(path)
-  if (!stat.isFile() || stat.size > 1024 * 1024) throw new Error(`Expected a regular text file under 1 MiB: ${path}`)
-  const data = await readFile(path)
-  if (!isUtf8(data) || data.includes(0)) throw new Error(`Expected UTF-8 text: ${path}`)
-  return data.toString("utf8")
-}
+const decodeListing = Schema.decodeUnknownSync(Template.Listing.mapFields((fields: typeof Template.Listing.fields) => Struct.omit(fields, ["body", "image"])), strict)
+const decodePage = Schema.decodeUnknownSync(Schema.Struct({ title: Primitive.Name, description: Schema.NonEmptyString }), strict)
+const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/u
 
 const coverTypes = ["png", "jpg", "webp", "svg"]
 // The website serves covers as-is, so a cover.svg may hold no script and reference nothing outside itself.
@@ -78,7 +61,7 @@ async function cover(slug: string, listingDir: string) {
 const templates = []
 const source = join(root, "templates")
 for (const entry of (await readdir(source, { withFileTypes: true })).sort((a,b) => a.name.localeCompare(b.name))) {
-  const slug = decodeSlug(entry.name)
+  const slug = entry.name
   const dir = join(source, slug)
   if (!entry.isDirectory()) throw new Error(`Expected a template directory: ${slug}`)
   for (const child of await readdir(dir, { withFileTypes: true })) {
@@ -89,10 +72,10 @@ for (const entry of (await readdir(source, { withFileTypes: true })).sort((a,b) 
     if (!["listing.yaml", "page.mdx"].includes(name) && !name.startsWith("cover.")) throw new Error(`Unexpected listing file: ${slug}/listing/${name}`)
   }
   const image = await cover(slug, listingDir)
-  const meta = decodeListing(yaml.safeLoad(await text(join(listingDir, "listing.yaml"))) ?? {})
-  const page = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/u.exec(await text(join(listingDir, "page.mdx")))
+  const meta = decodeListing(Bun.YAML.parse(await Bun.file(join(listingDir, "listing.yaml")).text()) ?? {})
+  const page = frontmatter.exec(await Bun.file(join(listingDir, "page.mdx")).text())
   if (!page) throw new Error(`${slug}: page.mdx needs YAML frontmatter`)
-  const header = decodePage(yaml.safeLoad(page[1] ?? ""))
+  const header = decodePage(Bun.YAML.parse(page[1] ?? ""))
   const result = await InfraFolder.template(join(dir, "space"))
   if (result.kind !== "template") throw new Error(`${slug}: ${JSON.stringify(result.problems)}`)
   const onboardingDir = join(dir, "onboarding")
@@ -101,12 +84,10 @@ for (const entry of (await readdir(source, { withFileTypes: true })).sort((a,b) 
   for (const task of tasks.toSorted((a, b) => a.name.localeCompare(b.name))) {
     const name = /^([a-z0-9]+(?:-[a-z0-9]+)*)\.md$/u.exec(task.name)?.[1]
     if (!task.isFile() || !name) throw new Error(`${slug}: onboarding holds <task-slug>.md files only: ${task.name}`)
-    const file = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/u.exec(await text(join(onboardingDir, task.name)))
+    const file = frontmatter.exec(await Bun.file(join(onboardingDir, task.name)).text())
     if (!file) throw new Error(`${slug}: onboarding/${task.name} needs YAML frontmatter`)
-    onboarding[name] = { ...decodeTask(yaml.safeLoad(file[1] ?? "")), description: file[2]?.trim() ?? "" }
+    onboarding[name] = { ...Bun.YAML.parse(file[1] ?? ""), description: file[2]?.trim() ?? "" }
   }
-  const groups = { ...meta.categories }
-  if (meta.useCases?.length) groups.usecases = [...new Set([...(groups.usecases ?? []), ...meta.useCases])]
   const compiled = Schema.decodeUnknownSync(Template.Entry, strict)({
     slug,
     publisher: "ren",
@@ -114,9 +95,8 @@ for (const entry of (await readdir(source, { withFileTypes: true })).sort((a,b) 
     description: header.description,
     fragment: Schema.encodeSync(Template.Fragment)(result.fragment),
     listing: {
-      body: [header.longDescription, page[2]?.trim()].filter(Boolean).join("\n\n") || null,
-      categories: groups,
-      examplePrompts: meta.examplePrompts,
+      ...meta,
+      body: page[2]?.trim() || null,
       ...(image && { image }),
     },
     onboarding,

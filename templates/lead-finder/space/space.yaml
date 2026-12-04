@@ -1,4 +1,3 @@
-name: Lead Finder
 description: Build lists of verified leads that match your ideal customer.
 uses:
   apps: [apollo, leadmagic, zerobounce]

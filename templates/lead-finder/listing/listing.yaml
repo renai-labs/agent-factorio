@@ -1,4 +1,5 @@
-useCases: [sales]
+categories:
+  usecases: [sales]
 examplePrompts:
   - Find 20 heads of marketing at Series A SaaS companies in Germany.
   - Find the CTOs of logistics companies that are hiring data engineers.

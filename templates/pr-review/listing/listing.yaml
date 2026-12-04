@@ -1,3 +1,4 @@
-useCases: [engineering]
+categories:
+  usecases: [engineering]
 examplePrompts:
   - Review this diff for regressions and missing tests.

@@ -1,4 +1,3 @@
-name: Job Finder
 description: Get a daily list of open jobs that match your profile.
 uses:
   apps: [harvestapi, theirstack, mobiusengine-jobs]

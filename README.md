@@ -9,7 +9,7 @@ Templates for [Ren](https://useren.ai). Each template adds agents, a factory, sc
 templates/<slug>/
   space/                       native Ren space files: space.yaml, agents/, channels.yaml, schedules.yaml, webhooks.yaml, memory/
     apps/<slug>/               a custom app: app.yaml and skills/<slug>/SKILL.md, no MCPs or credentials
-  listing/                     listing.yaml (useCases, categories, examplePrompts), page.mdx (title, description, body)
+  listing/                     listing.yaml (categories, examplePrompts), page.mdx (title, description, body)
                                and an optional cover: cover.svg, .png, .jpg or .webp, under 2 MiB, 4:3
   onboarding/<slug>.md         a task for an agent: title and agent in frontmatter, then what to ask and how to apply it
 ```
@@ -23,7 +23,6 @@ The install creates each onboarding task for its agent. The agent's first chat r
 ## Compile
 
 ```sh
-bun install
 REN_REPO=../ren bun scripts/compile-templates.ts --out catalog.json
 ```
 
