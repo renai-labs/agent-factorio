@@ -9,7 +9,7 @@ Ask the owner when the reviewer should review pull requests. Use your question t
 
 Apply the answer:
 
-- Find the GitHub mapping of this space with `channel_mapping_list`. If this space has no GitHub mapping, tell the owner that the install was chat only. Tell them that they can paste a diff in this chat, or link a repository in the space settings. Then skip to the last step.
+- Find the reviewer's GitHub mapping in this space with `channel_mapping_list`. If there is none, call `channel_install_request_connect` with `provider: "github"`, the reviewer's agent ID and the triggers of the owner's choice: `[{ id: "pull_request_ready" }]` for automatic, `[]` for mentions only. The owner connects GitHub or picks a repository on the card. Wait for their message that they linked it, then skip to the last step.
 - If the owner chooses **Automatically when ready**, change nothing.
 - If the owner chooses **Only when mentioned**, call `channel_mapping_create` with the same install, place, space, agent and fallback as the current mapping, and with `triggers: []`.
 
