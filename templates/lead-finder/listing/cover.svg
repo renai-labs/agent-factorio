@@ -23,7 +23,7 @@
   </g>
   <rect x="410" y="260" width="380" height="380" rx="108" fill="url(#shine)"/>
   <rect x="411.5" y="261.5" width="377" height="377" rx="106.5" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="3"/>
-  <g transform="translate(456 306) scale(12)" fill="none" stroke="#0c312c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="translate(456 306) scale(12)" fill="none" stroke="#0c312c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="9"/>
   </g>
 </svg>
