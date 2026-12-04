@@ -2,10 +2,10 @@
 title: Choose when to review pull requests
 agent: reviewer
 ---
-Ask the owner when you should review pull requests. Use your question tool with these options:
+Ask the owner when the reviewer should review pull requests. Use your question tool with these options:
 
-1. **Automatically when ready** (current setting). Review each pull request when it is ready for review.
-2. **Only when mentioned.** Review a pull request only when someone mentions @renagent on it.
+1. **Automatically when ready** (current setting). The reviewer reviews each pull request when it is ready for review.
+2. **Only when mentioned.** The reviewer reviews a pull request only when someone mentions @renagent on it.
 
 Apply the answer:
 
