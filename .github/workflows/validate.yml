@@ -1,0 +1,37 @@
+name: Validate
+
+# Compiles templates/ against Ren's schema. A template that would fail the sync fails review instead.
+# Runs pull requests from forks too, so it gets no secrets and no environment.
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          repository: renai-labs/ren
+          ref: main
+          path: ren
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: ren/package.json
+
+      - name: Install
+        env:
+          HUSKY: "0"
+        run: bun install --frozen-lockfile && (cd ren && bun install --frozen-lockfile)
+
+      - name: Compile
+        env:
+          REN_REPO: ren
+        run: bun scripts/compile-templates.ts

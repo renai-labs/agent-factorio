@@ -1,0 +1,11 @@
+{
+  "name": "agent-factorio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "compile": "bun scripts/compile-templates.ts"
+  },
+  "dependencies": {
+    "js-yaml": "3.15.2"
+  }
+}

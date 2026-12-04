@@ -1,0 +1,62 @@
+name: Sync templates
+
+# Compiles templates/ on main and replaces templates/catalog.json in the assets bucket, which Ren
+# reads. The job runs in the catalog environment: only it can assume the template sync role
+# (infra/aws). Setup: infra/aws/README.md.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "templates/**"
+      - "scripts/compile-templates.ts"
+      - ".github/workflows/templates.yml"
+      - "package.json"
+      - "bun.lock"
+  workflow_dispatch:
+
+concurrency:
+  group: template-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: catalog
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          repository: renai-labs/ren
+          ref: main
+          path: ren
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: ren/package.json
+
+      - name: Compile
+        env:
+          HUSKY: "0"
+          REN_REPO: ren
+        run: |
+          bun install --frozen-lockfile
+          (cd ren && bun install --frozen-lockfile)
+          bun scripts/compile-templates.ts --out "$RUNNER_TEMP/catalog.json"
+
+      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        with:
+          role-to-assume: ${{ secrets.AWS_TEMPLATE_SYNC_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+          mask-aws-account-id: true
+
+      - name: Upload catalog
+        env:
+          ASSETS_BUCKET: ${{ vars.ASSETS_BUCKET }}
+        run: aws s3 cp "$RUNNER_TEMP/catalog.json" "s3://$ASSETS_BUCKET/templates/catalog.json" --content-type application/json --cache-control 'public, max-age=60'

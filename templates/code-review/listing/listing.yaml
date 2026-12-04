@@ -1,0 +1,3 @@
+useCases: [engineering]
+examplePrompts:
+  - Review this diff for regressions and missing tests.
