@@ -1,0 +1,7 @@
+posthog-errors:
+  name: PostHog error alerts
+  agent: fixer
+  message: PostHog sent an error alert. Find the error in PostHog error tracking and fix it as your instructions say.
+  signature:
+    kind: header
+    header: x-ren-secret

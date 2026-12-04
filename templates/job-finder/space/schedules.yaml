@@ -1,0 +1,7 @@
+daily-jobs:
+  name: Daily jobs
+  agent: job-scout
+  cron: "0 7 * * 1-5"
+  timeZone: UTC
+  message: List today's new jobs that match the profile, as your instructions say.
+  enabled: false

@@ -1,0 +1,4 @@
+name: Design
+description: Propose the look of a change in Figma, and let a person pick one.
+uses:
+  apps: [figma, mobbin, emil-design-skills]

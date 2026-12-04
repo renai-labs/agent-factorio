@@ -1,0 +1,4 @@
+name: Creator Scout
+description: Find creators who fit your brand, and screen them before you reach out.
+uses:
+  apps: [influencersclub, scrapecreators]

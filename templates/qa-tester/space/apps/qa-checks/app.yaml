@@ -1,0 +1,2 @@
+name: QA Checks
+description: How the tester checks a pull request end to end and reports the result.

@@ -1,0 +1,4 @@
+useCases: [careers]
+examplePrompts:
+  - Find senior product designer jobs in Berlin or remote in Europe.
+  - Which companies are hiring staff engineers who know Rust this week?

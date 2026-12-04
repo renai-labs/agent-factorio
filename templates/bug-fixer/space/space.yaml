@@ -1,0 +1,4 @@
+name: Bug Fixer
+description: Fix the errors PostHog reports, with a pull request for each.
+uses:
+  apps: [posthog]

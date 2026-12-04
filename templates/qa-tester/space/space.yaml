@@ -1,0 +1,4 @@
+name: QA Tester
+description: Test each pull request end to end before a person reviews it.
+uses:
+  apps: [ren-browser]
