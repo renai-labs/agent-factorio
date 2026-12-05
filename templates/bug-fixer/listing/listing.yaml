@@ -1,0 +1,5 @@
+categories:
+  usecases: [engineering]
+examplePrompts:
+  - Fix the most frequent error in PostHog this week.
+  - Why does the checkout page throw TypeError since yesterday's release?

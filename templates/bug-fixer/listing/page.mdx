@@ -1,0 +1,6 @@
+---
+title: Bug Fixer
+description: Fix the errors PostHog reports, with a pull request for each.
+---
+
+Connect PostHog and choose a repository. In its first chat, the fixer sets up a PostHog destination for the errors you pick: new, reopened or spiking issues. When one arrives, the fixer reads its stack trace, finds the cause in your code, and opens a pull request with the fix and a test. A paused daily sweep catches the errors that no alert sent. The fixer never merges, and it reports the errors it cannot fix safely.

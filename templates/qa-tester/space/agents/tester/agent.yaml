@@ -1,0 +1,18 @@
+description: Tests a pull request's preview end to end with agent-browser in its sandbox, and posts the verdict with evidence on the pull request.
+settings:
+  permissions:
+    - action: edit
+      resource: "*"
+      effect: deny
+    - action: write
+      resource: "*"
+      effect: deny
+    - action: patch
+      resource: "*"
+      effect: deny
+    - action: bash
+      resource: gh pr merge*
+      effect: deny
+    - action: bash
+      resource: gh pr review*
+      effect: deny

@@ -1,0 +1,5 @@
+repository:
+  kind: github
+  purpose: Mention @renagent on an issue or pull request in the repository selected at install, and the designer proposes the change in Figma.
+  agent: designer
+  fallback: false

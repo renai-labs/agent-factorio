@@ -1,0 +1,15 @@
+description: Reads an error from PostHog, finds its cause in the repository, and opens a pull request that fixes it with a test.
+settings:
+  permissions:
+    - action: bash
+      resource: git push*--force*
+      effect: deny
+    - action: bash
+      resource: git push*-f *
+      effect: deny
+    - action: bash
+      resource: git push*-f
+      effect: deny
+    - action: bash
+      resource: gh pr merge*
+      effect: deny

@@ -1,0 +1,7 @@
+daily-sweep:
+  name: Daily error sweep
+  agent: fixer
+  cron: "0 9 * * 1-5"
+  timeZone: UTC
+  message: Sweep PostHog error tracking for new and rising errors of the last 24 hours, and fix them as your instructions say.
+  enabled: false

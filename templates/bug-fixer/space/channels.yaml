@@ -1,0 +1,5 @@
+repository:
+  kind: github
+  purpose: The repository the fixer changes. Mention @renagent on its pull requests to ask for changes.
+  agent: fixer
+  fallback: false

@@ -1,0 +1,6 @@
+categories:
+  usecases: [design]
+examplePrompts:
+  - Propose three layouts for the empty state of the projects page.
+  - Find onboarding flows on Mobbin that ask for one permission at a time.
+  - Review the motion of this dropdown against Emil's rules.

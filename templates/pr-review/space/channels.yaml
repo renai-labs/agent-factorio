@@ -1,0 +1,8 @@
+repository:
+  kind: github
+  purpose: Automatically review eligible pull requests in the repository selected at install.
+  agent: reviewer
+  fallback: false
+  triggers:
+    pull_request_ready:
+      prompt: Review this pull request. Report actionable findings and any checks you could not make.

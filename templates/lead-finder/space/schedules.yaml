@@ -1,0 +1,7 @@
+weekly-leads:
+  name: Weekly leads
+  agent: prospector
+  cron: "0 8 * * 1"
+  timeZone: UTC
+  message: Build this week's lead list from the ideal customer profile, as your instructions say.
+  enabled: false

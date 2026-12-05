@@ -1,0 +1,5 @@
+categories:
+  usecases: [engineering]
+examplePrompts:
+  - Test pull request 42 on its preview and tell me what breaks.
+  - Check the signup flow on mobile width in this preview.

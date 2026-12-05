@@ -1,0 +1,8 @@
+repository:
+  kind: github
+  purpose: Test each pull request in the repository selected at install when it is ready for review.
+  agent: tester
+  fallback: false
+  triggers:
+    pull_request_ready:
+      prompt: Test this pull request end to end in its preview, and post the result.
