@@ -1,1 +1,1 @@
-description: Checks reported evidence and runs the approved regression suite on a pinned snapshot.
+description: Detects the project's test workflow and checks reported evidence on a pinned snapshot.

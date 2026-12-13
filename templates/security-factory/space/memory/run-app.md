@@ -1,21 +1,27 @@
 # Validation references
 
-Keep one section per alias. Never inherit a recipe or execution approval from another repository.
+Verify maintains one section per alias from the trusted repository and observed baseline. Preserve owner overrides and opt-outs. Never reuse another repository's recipe or store secrets, temporary paths or raw logs.
 
 ## Alias: unset
 
-- Run local regression checks: no
-- Owner approval, trusted repository and branch: unset
+- Validation mode: automatic (pending discovery)
+- Trusted repository and branch: unset
+- Recipe sources and revision: unset
+- Runtime, package manager and versions: unset
+- Working directory relative to checkout: .
 - Isolated test environment: unconfirmed
 - Setup argv (optional): none
+- Local startup, readiness, fixtures and cleanup (or managed by test suite): unset
+- Required environment variable names only: none known
 - Test argv: unset
-- Runtime integration case (JUnit classname::name), expected behavior and relative XML report: unset
+- Observed integration cases (JUnit classname::name), behavior and relative XML report: none observed
+- Owner overrides or restrictions: none
 - Timeout per step: 300 seconds
 - Last baseline SHA and outcome: not checked
 
 ### Supported environments and setup documentation
 
-### Ordinary build, test and health checks documented by the team
+### Detection gaps and next steps
 
 ### CI evidence
 

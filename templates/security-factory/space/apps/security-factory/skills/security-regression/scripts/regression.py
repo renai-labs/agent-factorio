@@ -67,23 +67,28 @@ def run(argv, cwd, env, seconds):
         return {'status': 'unavailable'}
 
 
-def runtime_verdict(path, case, root):
+def runtime_cases(path, root):
     # Only read fresh, small, local JUnit results. Do not return test output.
     if path.resolve() != path or not path.is_relative_to(root) or not path.is_file():
-        return 'not_checked'
+        return {}
     with path.open('rb') as report:
         raw = report.read(4 * 1024 * 1024 + 1)
     if len(raw) > 4 * 1024 * 1024 or b'<!DOCTYPE' in raw.upper() or b'\0' in raw:
-        return 'not_checked'
+        return {}
     try:
         doc = ET.fromstring(raw.decode('utf-8'))
     except (ET.ParseError, UnicodeError):
-        return 'not_checked'
-    matches = [item for item in doc.iter('testcase')
-               if f"{item.get('classname', '')}::{item.get('name', '')}" == case]
-    if len(matches) != 1:
-        return 'not_checked'
-    test = matches[0]
+        return {}
+    cases = {}
+    for test in doc.iter('testcase'):
+        if not test.get('classname') or not test.get('name'):
+            continue
+        name = f"{test.get('classname')}::{test.get('name')}"
+        cases[name] = 'not_checked' if name in cases else case_status(test)
+    return cases
+
+
+def case_status(test):
     if test.find('error') is not None:
         return 'error'
     if test.find('skipped') is not None or test.get('status') in ('skipped', 'notrun', 'disabled'):
@@ -113,18 +118,27 @@ def check(args, directory, env, patch):
             result['advisories'] = {'status': 'incomplete'}
         else:
             result['advisories'] = report
+    cwd = root / args.workdir
+    if cwd.resolve() != cwd or not cwd.is_dir():
+        raise ValueError('Working directory unavailable')
     if args.setup:
-        result['setup'] = run(args.setup, root, env, args.timeout)
+        result['setup'] = run(args.setup, cwd, env, args.timeout)
         if result['setup']['status'] != 'passed':
             return result
-    if args.runtime_report:
-        report = root / args.runtime_report
-        if not report.is_relative_to(root) or report.resolve() != report:
+    report_path = args.runtime_report or args.list_cases
+    if report_path:
+        report = cwd / report_path
+        if not report.is_relative_to(cwd) or report.resolve() != report:
             raise ValueError('Runtime report must be inside the snapshot')
         report.unlink(missing_ok=True)
-    result['test'] = run(args.test, root, env, args.timeout)
-    if args.runtime_report:
-        result['runtime'] = runtime_verdict(report, args.runtime_case, root)
+    result['test'] = run(args.test, cwd, env, args.timeout)
+    if report_path:
+        cases = runtime_cases(report, cwd)
+        if args.list_cases:
+            result['cases'] = dict(list(cases.items())[:100])
+            result['cases_truncated'] = len(cases) > 100
+        else:
+            result['runtime'] = cases.get(args.runtime_case, 'not_checked')
     return result
 
 
@@ -133,7 +147,9 @@ def main():
     parser.add_argument('--repo', type=Path, required=True)
     parser.add_argument('--commit', required=True)
     parser.add_argument('--test', type=recipe, required=True)
-    parser.add_argument('--runtime-case', help='Owner-approved JUnit classname::name')
+    parser.add_argument('--workdir', type=Path, default=Path('.'), help='Relative CI working directory')
+    parser.add_argument('--list-cases', type=Path, help='List observed JUnit cases from a baseline run')
+    parser.add_argument('--runtime-case', help='Observed JUnit classname::name')
     parser.add_argument('--runtime-report', type=Path, help='Relative JUnit output path written by the test suite')
     parser.add_argument('--setup', type=recipe)
     parser.add_argument('--timeout', type=int, default=300)
@@ -141,9 +157,14 @@ def main():
     parser.add_argument('--osv-reader', type=Path)
     parser.add_argument('--lockfile', action='append')
     args = parser.parse_args()
-    if bool(args.runtime_case) != bool(args.runtime_report) or (args.runtime_report and (
-            args.runtime_report.is_absolute() or '..' in args.runtime_report.parts or
-            args.runtime_report.suffix != '.xml' or not re.fullmatch(r'.+::.+', args.runtime_case))):
+    if args.workdir.is_absolute() or '..' in args.workdir.parts:
+        parser.error('Use a repository-relative working directory')
+    if args.list_cases and (args.runtime_report or args.patch):
+        parser.error('List cases on the baseline before selecting a runtime case')
+    report = args.runtime_report or args.list_cases
+    if report and (report.is_absolute() or '..' in report.parts or report.suffix != '.xml'):
+        parser.error('Use a working-directory-relative XML path')
+    if bool(args.runtime_case) != bool(args.runtime_report) or (args.runtime_case and not re.fullmatch(r'.+::.+', args.runtime_case)):
         parser.error('Supply both a named runtime case and a relative XML report path')
     if not re.fullmatch(r'[0-9a-f]{40}(?:[0-9a-f]{24})?', args.commit) or not 1 <= args.timeout <= 900:
         parser.error('Use a full Git revision and a timeout of 1–900 seconds')

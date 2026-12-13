@@ -5,7 +5,7 @@ description: Report saved findings, request owner decisions and hand selected re
 
 ## Report
 
-Lead with scope and date: **Security review · complete / partial / not checked**. Separate fresh OSV lockfile checks, imported results and actual regression runs. Include a line per enabled source with source date, revision if supplied, status and count or reason unavailable. Distinguish a complete import from code coverage. Show distinct findings by severity, existing and new tasks, pending starts, outstanding decisions and queue size. Include next actions and private Ren links. Distinguish reported, supported, unproven, suggested fix, tested candidate, not seen this time and fixed. Finishing an agent's work is not resolution.
+Lead with scope and date: **Security review · complete / partial / not checked**. Separate fresh OSV lockfile checks, fresh deepsec investigations, imported results and actual verification runs. Include a line per enabled source with source date, revision if supplied, status and count or reason unavailable. Distinguish a complete import from code coverage. Show distinct findings by verification status — reported, evidence-supported, runtime-confirmed, unproven, false positive, fix proposed, fix validated, fixed, not seen this time — by severity, with existing and new tasks, pending starts, outstanding decisions and queue size. Say "unproven" honestly: impact was not demonstrated, which is not a false positive. Include next actions and private Ren links. Distinguish observed behavior from AI reasoning. Finishing an agent's work is not resolution.
 
 ## Slack
 

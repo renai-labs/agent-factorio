@@ -65,6 +65,34 @@ class Regression(unittest.TestCase):
         self.assertEqual(result['status'], 'not_checked')
         self.assertEqual(result['baseline']['setup']['status'], 'timeout')
 
+    def test_learn_cases_from_subproject_baseline(self):
+        app = self.repo / 'apps' / 'web'
+        app.mkdir(parents=True)
+        (app / 'suite.py').write_text('''
+from pathlib import Path
+assert Path('ready').is_file()
+assert not Path('result.xml').exists()
+Path('result.xml').write_text("""<testsuite>
+  <testcase classname="Web" name="greeting"><system-out>private log</system-out></testcase>
+  <testcase classname="Web" name="optional"><skipped/></testcase>
+  <testcase classname="Web" name="ambiguous"/><testcase classname="Web" name="ambiguous"/>
+</testsuite>""")
+''')
+        self.git('add', 'apps')
+        self.git('-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', 'commit', '-qm', 'Add subproject')
+        self.sha = self.git('rev-parse', 'HEAD')
+        setup = 'from pathlib import Path; Path("ready").touch(); Path("result.xml").touch()'
+        recipe = ['--workdir', 'apps/web', '--setup', json.dumps([sys.executable, '-c', setup]),
+                  '--test', json.dumps([sys.executable, 'suite.py'])]
+        baseline = subprocess.check_output([sys.executable, '-I', RUNNER, '--repo', self.repo,
+                                            '--commit', self.sha, *recipe, '--list-cases', 'result.xml'], text=True)
+        self.assertNotIn('private log', baseline)
+        cases = json.loads(baseline)['baseline']['cases']
+        self.assertEqual(cases, {'Web::greeting': 'passed', 'Web::optional': 'skipped', 'Web::ambiguous': 'not_checked'})
+        selected = next(name for name, status in cases.items() if status == 'passed')
+        report = self.check(PATCH, *recipe, '--runtime-case', selected, '--runtime-report', 'result.xml', code=0)
+        self.assertEqual(report['runtime_transition'], ['passed', 'passed'])
+
     def test_named_runtime_result_must_be_fresh_unique_and_executed(self):
         options = ['--runtime-case', 'App::behavior', '--runtime-report', 'test.xml']
         write = '''

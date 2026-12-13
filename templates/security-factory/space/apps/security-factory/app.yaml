@@ -1,2 +1,2 @@
 name: Security Factory
-description: Review and reconcile saved findings in Ren.
+description: Run deepsec discovery, verify and fix findings.
