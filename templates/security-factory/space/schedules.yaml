@@ -1,0 +1,10 @@
+weekly-review:
+  name: Weekly security review
+  agent: scanner
+  cron: "0 9 * * 1"
+  timeZone: UTC
+  enabled: false
+  message: >-
+    Check settings.md first. Stop unless onboarding is complete and the owner opted into
+    weekly reviews. Refresh saved findings for the configured repository, process the
+    backlog and report coverage. Post only to the approved Slack destination, if enabled.

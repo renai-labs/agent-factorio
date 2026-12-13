@@ -1,0 +1,4 @@
+description: Weighs each reported finding against the team's confirmed threat model.
+settings:
+  permissions:
+    - { action: bash, resource: "*", effect: deny }

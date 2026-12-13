@@ -1,0 +1,10 @@
+repository:
+  kind: github
+  purpose: Select the repository whose existing alerts and reports belong in the security space.
+  agent: scanner
+  fallback: false
+security:
+  kind: slack
+  purpose: Mention Ren in a private security channel to refresh saved findings or ask for a summary.
+  agent: scanner
+  fallback: false
