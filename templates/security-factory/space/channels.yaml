@@ -1,6 +1,6 @@
 repository:
   kind: github
-  purpose: Select the repository whose existing alerts and reports belong in the security space.
+  purpose: Link the primary repository. Confirm additional read-only references during setup.
   agent: scanner
   fallback: false
 security:

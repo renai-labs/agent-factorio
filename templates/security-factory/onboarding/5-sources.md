@@ -3,7 +3,7 @@ title: Choose lockfiles, deepsec reports and optional sources
 agent: scanner
 ---
 
-Load `security-sources`. List the repository's supported tracked lockfiles. Explain that checks send package identifiers and versions to OSV, and ask which manifests are in scope. Record the exact approved relative paths. If the owner declines, leave live dependency checks off. Ask for the deepsec project ID and an existing data directory or exported JSON file if available. Distinguish a durable source accessible in future sessions from a one-time attachment. Never store a temporary sandbox path as a recurring source.
+Load `security-sources`. Configure each alias separately. List its supported tracked lockfiles. Explain that checks send package identifiers and versions to OSV, and ask which manifests are in scope. Record exact approved relative paths. If declined, leave live dependency checks off. Ask for the deepsec project ID and an existing data directory or exported JSON file if available. Distinguish a durable source accessible in future sessions from a one-time attachment. Never store a temporary sandbox path as a recurring source. Explain that the optional public CISA catalog is downloaded without sending findings.
 
 Offer existing GitHub code-scanning and Dependabot alerts separately. Verify read access for each selected feed. Offer saved OSV or SARIF exports as an alternative. Ask separately about Snyk and Semgrep. Neither is required.
 

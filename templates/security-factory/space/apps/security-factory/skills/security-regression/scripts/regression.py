@@ -12,6 +12,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import xml.etree.ElementTree as ET
 
 
 def recipe(value):
@@ -66,6 +67,30 @@ def run(argv, cwd, env, seconds):
         return {'status': 'unavailable'}
 
 
+def runtime_verdict(path, case, root):
+    # Only read fresh, small, local JUnit results. Do not return test output.
+    if path.resolve() != path or not path.is_relative_to(root) or not path.is_file():
+        return 'not_checked'
+    with path.open('rb') as report:
+        raw = report.read(4 * 1024 * 1024 + 1)
+    if len(raw) > 4 * 1024 * 1024 or b'<!DOCTYPE' in raw.upper() or b'\0' in raw:
+        return 'not_checked'
+    try:
+        doc = ET.fromstring(raw.decode('utf-8'))
+    except (ET.ParseError, UnicodeError):
+        return 'not_checked'
+    matches = [item for item in doc.iter('testcase')
+               if f"{item.get('classname', '')}::{item.get('name', '')}" == case]
+    if len(matches) != 1:
+        return 'not_checked'
+    test = matches[0]
+    if test.find('error') is not None:
+        return 'error'
+    if test.find('skipped') is not None or test.get('status') in ('skipped', 'notrun', 'disabled'):
+        return 'skipped'
+    return 'failed' if test.find('failure') is not None else 'passed'
+
+
 def check(args, directory, env, patch):
     home = directory / 'home'
     home.mkdir(parents=True)
@@ -92,7 +117,14 @@ def check(args, directory, env, patch):
         result['setup'] = run(args.setup, root, env, args.timeout)
         if result['setup']['status'] != 'passed':
             return result
+    if args.runtime_report:
+        report = root / args.runtime_report
+        if not report.is_relative_to(root) or report.resolve() != report:
+            raise ValueError('Runtime report must be inside the snapshot')
+        report.unlink(missing_ok=True)
     result['test'] = run(args.test, root, env, args.timeout)
+    if args.runtime_report:
+        result['runtime'] = runtime_verdict(report, args.runtime_case, root)
     return result
 
 
@@ -101,12 +133,18 @@ def main():
     parser.add_argument('--repo', type=Path, required=True)
     parser.add_argument('--commit', required=True)
     parser.add_argument('--test', type=recipe, required=True)
+    parser.add_argument('--runtime-case', help='Owner-approved JUnit classname::name')
+    parser.add_argument('--runtime-report', type=Path, help='Relative JUnit output path written by the test suite')
     parser.add_argument('--setup', type=recipe)
     parser.add_argument('--timeout', type=int, default=300)
     parser.add_argument('--patch', action='store_true')
     parser.add_argument('--osv-reader', type=Path)
     parser.add_argument('--lockfile', action='append')
     args = parser.parse_args()
+    if bool(args.runtime_case) != bool(args.runtime_report) or (args.runtime_report and (
+            args.runtime_report.is_absolute() or '..' in args.runtime_report.parts or
+            args.runtime_report.suffix != '.xml' or not re.fullmatch(r'.+::.+', args.runtime_case))):
+        parser.error('Supply both a named runtime case and a relative XML report path')
     if not re.fullmatch(r'[0-9a-f]{40}(?:[0-9a-f]{24})?', args.commit) or not 1 <= args.timeout <= 900:
         parser.error('Use a full Git revision and a timeout of 1–900 seconds')
     if bool(args.lockfile) != bool(args.osv_reader) or (args.osv_reader and not args.osv_reader.is_absolute()):
@@ -135,10 +173,17 @@ def main():
                     result['inventory_delta'] = {'removed': sorted(original - identities), 'added': sorted(identities - original)}
                 result[side] = checks
                 status = checks.get('test', {}).get('status')
+                if args.runtime_case:
+                    if checks.get('runtime') not in ('passed', 'failed'):
+                        break
+                    if checks['runtime'] == 'failed' and status == 'passed':
+                        status = 'failed'
                 if status not in ('passed', 'failed') or checks.get('advisories', {}).get('status') == 'incomplete':
                     break
             else:
                 result['status'] = f'{side}_{status}'
+                if args.runtime_case and args.patch:
+                    result['runtime_transition'] = [result[k]['runtime'] for k in ('baseline', 'candidate')]
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError, tarfile.TarError):
         result['error'] = 'Could not prepare the revision, apply the patch or collect checks.'
     print(json.dumps(result))

@@ -65,6 +65,23 @@ class Regression(unittest.TestCase):
         self.assertEqual(result['status'], 'not_checked')
         self.assertEqual(result['baseline']['setup']['status'], 'timeout')
 
+    def test_named_runtime_result_must_be_fresh_unique_and_executed(self):
+        options = ['--runtime-case', 'App::behavior', '--runtime-report', 'test.xml']
+        write = '''
+from pathlib import Path
+body = '<failure/>' if Path('value.txt').read_text().strip() == 'old' else ''
+Path('test.xml').write_text(f'<testsuite><testcase classname="App" name="behavior">{body}</testcase></testsuite>')
+'''
+        result = self.check(PATCH, *options, '--test', json.dumps([sys.executable, '-c', write]), code=0)
+        self.assertEqual(result['runtime_transition'], ['failed', 'passed'])
+        case = '<testcase classname="App" name="behavior"/>'
+        stale = json.dumps([sys.executable, '-c', f'open("test.xml", "w").write({case!r})'])
+        for xml in ('', '<testcase classname="App" name="behavior"><skipped/></testcase>', case * 2):
+            command = f'open("test.xml", "w").write("<testsuite>" + {xml!r} + "</testsuite>")' if xml else 'pass'
+            result = self.check(PATCH, *options, '--setup', stale, '--test', json.dumps([sys.executable, '-c', command]))
+            self.assertEqual(result['status'], 'not_checked')
+            self.assertNotIn('candidate', result)
+
 
 if __name__ == '__main__':
     unittest.main()

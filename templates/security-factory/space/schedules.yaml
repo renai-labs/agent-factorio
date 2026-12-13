@@ -7,5 +7,6 @@ weekly-review:
   message: >-
     Check settings.md first. Stop unless onboarding is complete and the owner opted into
     weekly reviews. Check all approved lockfiles against OSV even without a new commit,
-    refresh the configured existing results, process the
-    backlog and report coverage. Post only to the approved Slack destination, if enabled.
+    refresh existing results for all approved repositories and check for threat-model
+    changes. Process Ren Backlog tasks under one space-wide start limit. Report coverage
+    per repository. Post only to the approved Slack destination, if enabled.

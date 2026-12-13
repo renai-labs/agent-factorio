@@ -3,8 +3,23 @@
 - Onboarding complete: no
 - Owner Ren user ID: unset
 - Risk approver Ren user IDs: none
-- Repository and branch: unset
 - Machine choice: keep current
+- Minimum severity: high
+- Maximum triage starts per regular review across all repositories: 10
+- Parallel collection workers: 4 (1–8)
+- Public CISA KEV enrichment: on
+- Approved Slack workspace and private channel IDs: none
+- Slack summaries and verified critical notifications: off
+- Weekly opt-in: no
+
+## Repositories
+
+Duplicate the following section per approved scope. Do not store checkout paths or token values.
+
+### Alias: unset
+
+- Canonical repository URL and branch: unset
+- Read-only reference and access: unset
 - OSV advisory checks and approved relative lockfile paths: off
 - Deepsec project ID, input type and trusted report reference: off
 - GitHub code scanning: off
@@ -12,9 +27,4 @@
 - Snyk profiles, regions, organization and project IDs: off
 - Semgrep profiles, deployment, repository, ref and products: off
 - Additional saved reports: none
-- Minimum severity: high
-- New tasks per regular review: 10
-- Approved Slack workspace and private channel IDs: none
-- Slack summaries and verified critical notifications: off
-- Weekly opt-in: no
-- Last complete repository review (repository, branch, source set, date, revision if known): none
+- Last complete review (source set, date, SHA): none
