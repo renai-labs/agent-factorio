@@ -6,5 +6,6 @@ weekly-review:
   enabled: false
   message: >-
     Check settings.md first. Stop unless onboarding is complete and the owner opted into
-    weekly reviews. Refresh saved findings for the configured repository, process the
+    weekly reviews. Check all approved lockfiles against OSV even without a new commit,
+    refresh the configured existing results, process the
     backlog and report coverage. Post only to the approved Slack destination, if enabled.

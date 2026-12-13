@@ -5,6 +5,6 @@ repository:
   fallback: false
 security:
   kind: slack
-  purpose: Mention Ren in a private security channel to refresh saved findings or ask for a summary.
+  purpose: Mention Ren in a private security channel to check dependencies, refresh reports or ask for a summary.
   agent: scanner
   fallback: false

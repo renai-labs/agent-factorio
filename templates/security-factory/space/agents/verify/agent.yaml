@@ -1,4 +1,1 @@
-description: Checks whether supplied evidence supports a finding or a reported fix.
-settings:
-  permissions:
-    - { action: bash, resource: "*", effect: deny }
+description: Checks reported evidence and runs the approved regression suite on a pinned snapshot.

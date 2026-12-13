@@ -1,12 +1,12 @@
 ---
 title: Security Factory
-description: Turn saved security reports into prioritized tasks and suggested fixes.
+description: Check dependency advisories, prioritize reported issues and test suggested fixes.
 ---
 
 Start in a **new space**. Pick a repository and tell Ren which data, services and users matter most. The team drafts a threat model for you to correct, then previews a report before creating any work.
 
-Bring existing GitHub alerts or saved deepsec, OSV and SARIF reports. Connect Snyk or Semgrep if available. The factory reviews existing results; it does not run fresh vulnerability scans.
+Select lockfiles to check against published OSV advisories. Ren can export existing deepsec results, including prior verdicts, and bring in GitHub alerts, OSV reports and SARIF files. Connect Snyk or Semgrep for their saved findings. Dependency checks are fresh; first-party code findings come from your reports.
 
-Four agents consolidate duplicates, weigh findings against your threat model, check the evidence and suggest fixes. Each task keeps its source and review history. If a report is incomplete, you'll see what's missing. Findings beyond your task limit stay in the backlog.
+Four agents consolidate duplicates, weigh findings against your threat model, check evidence and draft fixes. With an approved test recipe, Ren runs the same regression suite before and after applying a suggested change in disposable copies. The task keeps the proposed diff, test outcomes and any remaining advisory matches. If a check is incomplete, you'll see what's missing. Findings beyond your task limit stay in the backlog.
 
 Ask in Ren or mention Ren in a linked private Slack channel. Weekly reviews are optional. Nothing is pushed or merged. You choose which recommendations to send to the Software Factory.

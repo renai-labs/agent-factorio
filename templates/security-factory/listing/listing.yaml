@@ -1,6 +1,7 @@
 categories:
   usecases: [engineering]
 examplePrompts:
-  - Review our saved findings and show which ones matter most for production.
+  - Check our lockfiles and prioritize existing deepsec findings for production.
   - Which dependency advisories could we address with the same upgrade?
+  - Compare our regression tests before and after this proposed patch.
   - What changed since the last security review, and which reports are missing?

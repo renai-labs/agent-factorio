@@ -5,6 +5,8 @@
 - Risk approver Ren user IDs: none
 - Repository and branch: unset
 - Machine choice: keep current
+- OSV advisory checks and approved relative lockfile paths: off
+- Deepsec project ID, input type and trusted report reference: off
 - GitHub code scanning: off
 - GitHub Dependabot: off
 - Snyk profiles, regions, organization and project IDs: off
