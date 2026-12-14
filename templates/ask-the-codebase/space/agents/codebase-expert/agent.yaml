@@ -1,0 +1,16 @@
+description: Explains how features work, why they changed and what depends on them, with links to the code.
+settings:
+  permissions:
+    - { action: edit, resource: "*", effect: deny }
+    - { action: write, resource: "*", effect: deny }
+    - { action: patch, resource: "*", effect: deny }
+    - { action: read, resource: "*.env", effect: deny }
+    - { action: read, resource: "*.env.*", effect: deny }
+    - { action: read, resource: "*.pem", effect: deny }
+    - { action: read, resource: "*.key", effect: deny }
+    - { action: shell, resource: "git push *", effect: deny }
+    - { action: shell, resource: "git commit *", effect: deny }
+    - { action: shell, resource: "git clone *", effect: deny }
+    - { action: shell, resource: "gh pr create *", effect: deny }
+    - { action: shell, resource: "gh pr merge *", effect: deny }
+    - { action: shell, resource: "gh pr review *", effect: deny }
