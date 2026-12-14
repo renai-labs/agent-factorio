@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <title>Three teammates and one shared progress report</title>
+  <defs>
+    <radialGradient id="sea" cx="20%" cy="0%" r="114%">
+      <stop stop-color="#37c9b0"/><stop offset=".6" stop-color="#068384"/><stop offset="1" stop-color="#024955"/>
+    </radialGradient>
+    <linearGradient id="sheet" x2=".55" y2="1">
+      <stop stop-color="#ffffff"/><stop offset="1" stop-color="#e5f6f2"/>
+    </linearGradient>
+    <filter id="shadow" x="-50%" y="-45%" width="200%" height="210%">
+      <feDropShadow dy="25" dx="-4" stdDeviation="28" flood-color="#002e38" flood-opacity=".38"/>
+    </filter>
+    <g id="person" fill="currentColor"><circle cy="-13" r="16"/><path d="M-30 26a30 24 0 0 1 60 0Z"/></g>
+    <g id="done"><circle r="31" fill="#c4f0dc"/><path d="m-13 0 9 9 18-20" stroke="#037b67" fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+  <path fill="url(#sea)" d="M0 0h1200v900H0z"/>
+  <g fill="none" stroke="#acffef" opacity=".15" stroke-width="2">
+    <circle cx="605" cy="480" r="415"/><circle cx="605" cy="480" r="515"/><circle cx="605" cy="480" r="615"/>
+  </g>
+  <g transform="rotate(10 600 450)" filter="url(#shadow)"><rect x="342" y="159" width="552" height="608" rx="44" fill="#8be5d1"/></g>
+  <g transform="rotate(-7 600 450)" filter="url(#shadow)">
+    <rect x="302" y="131" width="566" height="620" rx="44" fill="url(#sheet)"/>
+    <g transform="translate(417 246)">
+      <circle r="52" fill="#ffd5ab" stroke="white" stroke-width="8"/><use href="#person" color="#b96035"/>
+      <g transform="translate(80)"><circle r="52" fill="#cfc9ff" stroke="white" stroke-width="8"/><use href="#person" color="#6952b0"/></g>
+      <g transform="translate(160)"><circle r="52" fill="#ffbbbf" stroke="white" stroke-width="8"/><use href="#person" color="#b54c69"/></g>
+    </g>
+    <path d="M370 346h430" stroke="#cee2df" stroke-width="5"/>
+    <use href="#done" x="399" y="426"/><use href="#done" x="399" y="534"/>
+    <g transform="translate(399 642)"><circle r="31" fill="#ffe2ab"/><path d="M0-13V2" stroke="#aa601b" stroke-linecap="round" stroke-width="8"/><circle cy="14" r="4.5" fill="#aa601b"/></g>
+    <g fill="none" stroke-linecap="round">
+      <path d="M471 409h232m-232 108h290M471 625h180" stroke="#1a4851" stroke-width="23"/>
+      <path d="M469 446h316m-316 108h198M469 662h265" stroke="#acc9c8" stroke-width="15"/>
+    </g>
+  </g>
+</svg>

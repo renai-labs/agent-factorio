@@ -1,0 +1,7 @@
+categories:
+  usecases: [product, engineering, operations, marketing, design]
+examplePrompts:
+  - Draft our weekday standup from Asana. Group it by project and put blockers first.
+  - Which launch decisions are still waiting for someone, and for how long?
+  - I was away last week. What changed in the design team, and what needs my attention?
+  - Send a short Friday recap to leadership. Keep the client version for my review.
