@@ -1,0 +1,13 @@
+---
+name: task-reconciliation
+description: Match meeting actions against prior commitments and the current backlog, keeping one task per outcome across repeated discussions.
+---
+
+Read `commitments.md`, `meeting-history.md` and any relevant decisions. Scope all lookups to the approved target and project. Search existing open, completed and dismissed work. For Ren use `task_list` with `spaceId`, `includeDone: true`, targeted searches and pagination; confirm candidates with `task_get` using `idOrSlug`. For other trackers inspect their actual search and read operations. An incomplete search is not proof of no match.
+
+1. Resolve known task references, previous action mappings and explicit ticket links first. Verify current title, description, state, owner, due date, comments and scope. Compare the actual deliverable, affected object and milestone with the new commitment. Similar titles, a recurring series or a common speaker are not identity. Never treat all recurring work as one task: distinguish “prepare this week's report” from “still waiting on last week's report.”
+2. Allocate one stable action ID **after** matching. Use the same ID across rewording, meeting aliases, new notes and changes of owner or date. Keep a permanent link to the originating occurrence. Never use the delivery ID, order of bullets or title alone as the action ID. Merge multiple references to the same outcome before proposing changes. Recheck the backlog immediately before creating anything.
+3. Classify each item: **create** for new confirmed work; **reuse** for the same outcome already tracked, no write; **update** for an explicit changed commitment, with a field-level diff; **ask** for ambiguous matches or unresolved owner/date; **skip** for a suggestion, cancellation or completed work. For reopened scope, suggest a follow-up rather than silently reopening a closed task. Never delete tasks because a corrected transcript omitted them.
+4. For existing work compare the last recorded baseline, current live record and proposed change. Preserve human edits, unrelated fields and all comments. Require human review of updates, corrections and conflicts. If two meetings change the same commitment, reconcile them in chronological order; don't let an old delivery overwrite a newer decision.
+
+Show a compact review: meeting and date, decision summary, then ID, outcome, proposed owner, due date, action and existing match. Provide safe evidence for disputed fields. Show exact destination and any assignment or notification. Count new, changed, reused and held items separately. Invite selection by ID, for example “Create A1, keep A2 unassigned, skip A3.” Ask separately about any recap. A review does not itself publish anything.
