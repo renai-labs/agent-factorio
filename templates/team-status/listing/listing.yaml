@@ -1,5 +1,24 @@
 categories:
   usecases: [product, engineering, operations, marketing, design]
+worksWith:
+  slack: Slack
+  linear: Linear
+  atlassian: Jira
+  asana: Asana
+  clickup: ClickUp
+  trello: Trello
+  monday: monday.com
+  basecamp: Basecamp
+  google-calendar: Google Calendar
+  github: GitHub
+  gitlab: GitLab
+  bitbucket: Bitbucket
+  granola: Granola
+  fireflies: Fireflies
+  fathom: Fathom
+  notion: Notion
+  google-docs: Google Docs
+  gmail: Gmail
 examplePrompts:
   - Draft our weekday standup from Asana. Group it by project and put blockers first.
   - Which launch decisions are still waiting for someone, and for how long?
