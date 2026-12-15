@@ -1,0 +1,23 @@
+categories:
+  usecases: [engineering, product, support]
+worksWith:
+  github: GitHub
+  linear: Linear
+  atlassian: Jira
+  gitlab: GitLab
+  bitbucket: Bitbucket
+  slack: Slack
+  zendesk: Zendesk
+  intercom: Intercom
+  sentry: Sentry
+  posthog: PostHog
+  datadog: Datadog
+  jam: Jam
+  logrocket: LogRocket
+  notion: Notion
+examplePrompts:
+  - Can you reproduce this bug locally and show me the shortest steps?
+  - Check whether this report is a duplicate or a regression.
+  - Imports hang on large CSVs. Find the smallest file that triggers it.
+  - Does this happen on the reported release or only on the latest build?
+  - Prepare a handoff for engineering with evidence and suggested labels.
