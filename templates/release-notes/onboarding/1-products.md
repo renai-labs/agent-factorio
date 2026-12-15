@@ -3,7 +3,7 @@ title: Choose the products and repositories to follow
 agent: release-manager
 ---
 
-Check this space's `memory.md` and record the installing owner's verified Ren user ID. Ask “Where does your code live, and which repos should share release notes?” Start with `space_profiles`, `app_list` and the space's repository references. Suggest already connected accounts first. Search `app_registry_list` by the user's tool or capability. Offer other providers or a pasted release history. No particular vendor is required.
+Check this template's `memory.md` and record the verified owner ID privately. Ask “Would you like to paste release history or choose a repository?” if unclear. For pasted history, use the supplied changes, ask only about missing shipment evidence and skip the repository steps below. For connected sources start with `space_profiles`, `app_list` and the space's repository references. Suggest already connected accounts first. Search `app_registry_list` by the user's tool or capability. No particular vendor is required.
 
 For GitHub, use Ren's native GitHub connection. Check `channel_install_list`, `repository_list` and `channel_mapping_list`. If needed, call `channel_install_request_connect` with `provider: github`, the release manager's agent ID and `triggers: []`. Wait for the owner to link the repository. Use the installation's access for `git` and `gh`; don't ask for a second GitHub account or webhook. Check for existing mappings before linking. Never take a repository away from another space or agent.
 

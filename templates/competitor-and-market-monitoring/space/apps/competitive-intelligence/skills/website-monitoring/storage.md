@@ -18,13 +18,14 @@ Illustrative **first** plan check:
   "company":"acme", "stream":"plans-us", "at":"2026-11-01T12:00:00Z", "baseline":true,
   "status":"verified", "facts":[
     {"kind":"profile","key":"plan-audience","topic":"positioning","value":"Small teams","url":"https://example.org/pricing"},
-    {"kind":"price","key":"pro","topic":"pricing","value":"480","basis":{"currency":"USD","months":12,"market":"US","unit":"seat"},"url":"https://example.org/pricing"},
+    {"kind":"price","key":"pro","topic":"pricing","value":"480","basis":{"currency":"USD","months":12,"billing":"yearly","seats":10,"market":"US","unit":"seat"},"url":"https://example.org/pricing"},
     {"kind":"feature","key":"pro-us-annual-exports","topic":"reporting","value":"100 exports per month","url":"https://example.org/pricing"}
   ]
 }
 ```
 
 - `at` is the actual source observation instant with offset, to the second. Use stable lowercase IDs (letters, digits, hyphens, underscores) for company, stream, topic and key. Never put page text into paths. Each company, stream and UTC second identifies a check. Retry with exactly the original check. Distinct reads for the same stream need distinct times. Commit in time order per company.
+- For every new price include the verified payment schedule (`billing`: `monthly`, `quarterly`, `yearly` or `upfront`) separately from commitment length (`months`). Include the actual positive integer `seats` for a seat price or any seat-dependent offer. Enter the term total per stated unit, not the team total for a seat. If these settings cannot be verified, record a gap without price facts.
 - Use `baseline:true` only for initial or explicitly reset coverage; omit it on normal runs. First verified read per stream is silent, including a verified news search with no results. A new non-event field establishes its first value silently. Company, kind, key and price basis identify a fact across streams. Give each field one owner. Encode market or plan distinctions in non-price keys. A missing field preserves the last observation; look at `at` before describing it as current.
 - `verified` means the checked scope was successfully read and each fact confirmed. For `blocked`, `partial` or `unconfirmed` use `facts:[]`. Never save a broken read as a successful empty result. Split independent sources into separate checks. Record missing coverage and uncertain leads separately in a dated review note. Do not advance failed cutoffs.
 - Keep each value under 1,000 characters. Use plain decimal strings for term totals, `quote` for explicit custom pricing or `withdrawn` for a confirmed removal. Store non-price limits as feature facts. URLs must be canonical public HTTPS pages without credentials, query strings or fragments. Where the public URL needs parameters use the canonical source page plus a safe public document ID in the summary. Verify that references still identify the evidence.

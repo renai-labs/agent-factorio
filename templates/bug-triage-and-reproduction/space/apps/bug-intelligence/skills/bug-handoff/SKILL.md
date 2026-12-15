@@ -5,6 +5,8 @@ description: Prepare a concise engineering report, update one authorized tracker
 
 ## Prepare the report
 
+For proof requested in chat, check the space audience and retention permission first. Use `show_file` on each approved redacted screenshot or recording and confirm the file card succeeded before claiming delivery. This copies it to the space's Drive. If retention is unclear, describe the observed state and offer to attach a sanitized copy. Never send sandbox paths or local URLs as evidence.
+
 Write a short title naming the failing action and condition. Use the team's terminology. Lead with the verdict. Include only relevant fields:
 
 ```text
