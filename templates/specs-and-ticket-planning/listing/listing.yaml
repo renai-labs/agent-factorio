@@ -1,0 +1,35 @@
+categories:
+  usecases: [product, engineering, design]
+worksWith:
+  linear: Linear
+  atlassian: Jira & Confluence
+  github: GitHub
+  asana: Asana
+  clickup: ClickUp
+  trello: Trello
+  monday: monday.com
+  shortcut: Shortcut
+  basecamp: Basecamp
+  notion: Notion
+  google-docs: Google Docs
+  google-drive: Google Drive
+  coda: Coda
+  figma: Figma
+  miro: Miro
+  slack: Slack
+  intercom: Intercom
+  productboard: Productboard
+  granola: Granola
+  fireflies: Fireflies
+  fathom: Fathom
+  gitlab: GitLab
+  bitbucket: Bitbucket
+  azure-devops: Azure DevOps
+  gitea: Gitea
+  forgejo: Forgejo
+examplePrompts:
+  - Let people save templates for later. What should go into the first version?
+  - Turn this approved PRD into Ren tasks. Show me the tickets and dependencies before creating anything.
+  - Compare this Figma flow with our backlog. Which states are missing from the spec?
+  - Group these support requests by problem and draft a proposal for the most common one.
+  - We’re adding mobile support. Show me which existing tickets need to change.

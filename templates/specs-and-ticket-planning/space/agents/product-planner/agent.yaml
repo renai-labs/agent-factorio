@@ -1,0 +1,10 @@
+description: Clarifies requirements, checks the backlog and turns approved plans into tickets without starting implementation.
+settings:
+  permissions:
+    - { action: edit, resource: "*", effect: deny }
+    - { action: write, resource: "*", effect: deny }
+    - { action: patch, resource: "*", effect: deny }
+    - { action: shell, resource: "git push *", effect: deny }
+    - { action: shell, resource: "git commit *", effect: deny }
+    - { action: shell, resource: "gh pr create *", effect: deny }
+    - { action: shell, resource: "gh pr merge *", effect: deny }

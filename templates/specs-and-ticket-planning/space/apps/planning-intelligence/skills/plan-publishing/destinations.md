@@ -1,0 +1,14 @@
+# Apply only reviewed operations
+
+## Ren Tasks
+
+- Use `task_list` with `spaceId`, `includeDone: true` and relevant searches, then `task_get` with `idOrSlug`. Verify the target space and any existing parent. Ren may automatically link the originating Slack thread or post cards to linked conversations. Explain possible notifications in the preview. When the originating audience is unsuitable, move the review to an authorized Ren conversation before creating anything.
+- Create approved items with `task_create` using the actual `spaceId`, `title`, `description` and `status: backlog` unless another safe initial state was approved. Include stable plan and item references, acceptance checks and the confirmed spec reference. Omit owners, agents, dates, labels and priority by default. Only use confirmed supported priority values (`low`, `medium`, `high`). Verify the resulting task rather than assuming its assignment or status.
+- An optional parent must be an approved or preexisting top-level task in the same space. Use its real `parentId` on a child. Ren supports one subtask level. Parentage is not a dependency. Record “Blocked by: ENG-12” and the reason in the description using the confirmed identifier. There is no native `blockedBy` field. Use `links` only for approved URLs. A display-only reference is not a provider-enforced block.
+- For updates verify `canUpdate`, `updatedAt` and current content immediately before `task_update`. Send only approved fields; `labels` replaces the whole set. Use `addLinks` for approved additions. Never reset an in-progress status or overwrite comments, assignments or unrelated text. Do not call `task_start`, `task_finish`, `task_archive` or move tasks. For separately approved assignment changes use `task_assign` with `start: none` only when permitted. Return the actual task identifier and `/tasks/<id>` link.
+
+## External trackers and docs
+
+Use the native GitHub channel's authorized `gh` operations for GitHub Issues and the selected app's live tools for other trackers. Confirm project-specific issue types, required fields and allowed statuses. Map dependencies in the correct direction using native relations when available. Otherwise include the reviewed references in the description. If a prerequisite is already complete, link its evidence rather than reopening it. For boards without subtasks propose a flat list. In GitHub create issues, never pull requests. Do not create labels, invite people or change projects to work around missing configuration.
+
+For a document, verify the destination folder or parent and sharing settings. On update compare the current revision with the reviewed baseline. Change only the approved section or use a conditional write when supported. Never replace a document wholesale to make a small edit. When only read access or an unsafe overwrite is available, provide copyable Markdown and an explicit manual step instead. Don't assume that creating a draft is private.
