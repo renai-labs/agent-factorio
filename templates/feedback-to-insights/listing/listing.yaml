@@ -1,0 +1,36 @@
+categories:
+  usecases: [product, support, marketing, design]
+worksWith:
+  intercom: Intercom
+  zendesk: Zendesk
+  freshdesk: Freshdesk
+  help-scout: Help Scout
+  front: Front
+  slack: Slack
+  gmail: Gmail
+  granola: Granola
+  fireflies: Fireflies
+  fathom: Fathom
+  read-ai: Read AI
+  typeform: Typeform
+  surveymonkey: SurveyMonkey
+  canny: Canny
+  productboard: Productboard
+  google-sheets: Google Sheets
+  hubspot: HubSpot
+  salesforce: Salesforce
+  posthog: PostHog
+  amplitude: Amplitude
+  mixpanel: Mixpanel
+  notion: Notion
+  google-docs: Google Docs
+  linear: Linear
+  atlassian: Jira & Confluence
+  github: GitHub
+  ren-browser: Browser
+examplePrompts:
+  - Analyze this CSV. Which problems keep coming up across different customers?
+  - What’s blocking new customers during onboarding? Show me the evidence.
+  - Which requests matter most to our enterprise customers, and why?
+  - Did complaints about exports decline after the last release?
+  - Check our backlog for these themes and draft tickets for anything missing.
