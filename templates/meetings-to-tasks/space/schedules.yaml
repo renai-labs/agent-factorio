@@ -1,0 +1,22 @@
+check-meeting-notes:
+  name: Check for new meeting notes
+  agent: meeting-coordinator
+  cron: "0 * * * *"
+  timeZone: UTC
+  enabled: false
+  message: >-
+    Only for explicitly enabled scheduled sources bound to this timed run, use meeting-collection
+    to find new or pending transcripts since each source's checkpoint. Check scope and deduplicate
+    before processing. Apply task and recap permissions independently. No reminders or backfill.
+    Stop if setup or the schedule identity is unconfirmed.
+meeting-follow-ups:
+  name: Check commitments before meetings
+  agent: meeting-coordinator
+  cron: "0 8 * * *"
+  timeZone: UTC
+  enabled: false
+  message: >-
+    Use follow-up-tracking for approved recurring meetings bound to this timed run. Recheck the
+    calendar and outstanding tasks. Prepare a brief only in the configured window. Contact nobody
+    unless a separate reminder rule applies. Do not import transcripts, create or change tasks.
+    Stop if setup or the schedule identity is unconfirmed.

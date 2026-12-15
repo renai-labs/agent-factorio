@@ -1,0 +1,28 @@
+categories:
+  usecases: [product, operations, engineering, sales]
+worksWith:
+  granola: Granola
+  fireflies: Fireflies
+  fathom: Fathom
+  zoom: Zoom
+  google-meet: Google Meet
+  read-ai: Read AI
+  google-calendar: Google Calendar
+  outlook: Outlook
+  slack: Slack
+  linear: Linear
+  atlassian: Jira & Confluence
+  asana: Asana
+  clickup: ClickUp
+  github: GitHub
+  trello: Trello
+  notion: Notion
+  google-docs: Google Docs
+  gmail: Gmail
+  ren-browser: Browser
+examplePrompts:
+  - Turn these meeting notes into Ren tasks. Show me the proposed owners and deadlines first.
+  - What did we decide in the design review, and what’s still open?
+  - Compare this transcript with our backlog and flag anything we already track.
+  - Draft a client recap with the agreed next steps. Leave out the internal discussion.
+  - Before our next product sync, tell me which commitments are still open.
