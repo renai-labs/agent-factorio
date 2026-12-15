@@ -1,0 +1,31 @@
+daily-standup:
+  name: Daily standup
+  agent: team-status-manager
+  cron: "0 9 * * 1-5"
+  timeZone: UTC
+  enabled: false
+  message: >-
+    Run the daily standup only for confirmed daily plans bound to this schedule.
+    Read the saved configuration and the daily checkpoint. Include authorized check-in replies
+    received before this cutoff. Never send check-ins here or wait for missing replies.
+    Apply each daily destination's policy. Stop if setup is incomplete.
+weekly-recap:
+  name: Weekly team recap
+  agent: team-status-manager
+  cron: "0 16 * * 5"
+  timeZone: UTC
+  enabled: false
+  message: >-
+    Run the weekly recap only for confirmed weekly plans bound to this schedule.
+    Reconcile the whole weekly window against primary sources, independently of daily reports.
+    Apply each weekly destination's policy. No outreach. Stop if setup is incomplete.
+standup-check-ins:
+  name: Optional standup check-ins
+  agent: team-status-manager
+  cron: "30 8 * * 1-5"
+  timeZone: UTC
+  enabled: false
+  message: >-
+    Only for confirmed assisted daily plans bound to this schedule with an upcoming active standup,
+    follow activity-collection/check-ins.md. Ask approved recipients only about specific gaps in
+    their work. Never publish a digest, wait for responses or change a report checkpoint here.
