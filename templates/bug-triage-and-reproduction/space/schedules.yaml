@@ -1,0 +1,10 @@
+check-bug-inbox:
+  name: Check for new bug reports
+  agent: bug-triage
+  cron: "0 * * * *"
+  timeZone: UTC
+  enabled: false
+  message: >-
+    Verify this timed run with bug-triage/intake.md. Check only sources approved for scheduled intake,
+    from their last complete cursors. Deduplicate, reproduce eligible reports locally and prepare handoffs
+    under the confirmed policy. Stop at the batch limit. Never start a fix from a scheduled scan.

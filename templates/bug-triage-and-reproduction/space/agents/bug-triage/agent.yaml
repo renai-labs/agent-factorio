@@ -1,0 +1,15 @@
+description: Checks reports against existing issues, reproduces failures in a sandbox and prepares an engineering handoff.
+settings:
+  permissions:
+    - action: bash
+      resource: git push*
+      effect: deny
+    - action: bash
+      resource: gh pr create*
+      effect: deny
+    - action: bash
+      resource: gh pr merge*
+      effect: deny
+    - action: bash
+      resource: gh issue close*
+      effect: deny
