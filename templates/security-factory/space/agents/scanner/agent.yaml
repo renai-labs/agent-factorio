@@ -1,0 +1,3 @@
+description: Runs deepsec discovery in the sandbox, checks locked package versions against OSV, imports deepsec and vendor reports, and starts triage.
+settings:
+  steps: 250

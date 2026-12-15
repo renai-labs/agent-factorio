@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="A checked shield at the center of four review paths">
+  <defs>
+    <radialGradient id="bg" cy="40%" r="70%">
+      <stop stop-color="#214858"/>
+      <stop offset="1" stop-color="#091823"/>
+    </radialGradient>
+    <linearGradient id="edge" x2="0.35" y2="1">
+      <stop stop-color="#c0ffea"/>
+      <stop offset="1" stop-color="#34baa8"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="20" cy="20" r="1.6" fill="#a1e4e5" opacity=".2"/>
+    </pattern>
+    <g id="route" fill="none" stroke="#67d9c8" stroke-width="4">
+      <path d="M0 0h120l70 70h160" opacity=".6"/>
+      <circle r="16" fill="#133542"/>
+      <circle r="5" fill="#90ffe3"/>
+      <circle cx="190" cy="70" r="7" fill="#67d9c8"/>
+    </g>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h1200v900H0z"/>
+  <path fill="url(#grid)" d="M0 0h1200v900H0z"/>
+  <g stroke="#76d8cb" fill="none" opacity=".2">
+    <circle cx="600" cy="450" r="346" stroke-dasharray="4 12" stroke-width="5"/>
+    <circle cx="600" cy="450" r="309" stroke-width="2"/>
+  </g>
+  <use href="#route" transform="translate(126 290)"/>
+  <use href="#route" transform="translate(1074 290) scale(-1 1)"/>
+  <use href="#route" transform="translate(126 610) scale(1 -1)"/>
+  <use href="#route" transform="translate(1074 610) scale(-1 -1)"/>
+  <path d="M600 198Q710 267 806 277V425Q806 604 600 713Q394 604 394 425V277Q490 267 600 198Z" fill="#0b2131" stroke="url(#edge)" stroke-width="18" stroke-linejoin="round"/>
+  <path d="M600 240Q680 289 768 308V425Q768 578 600 670Q432 578 432 425V308Q520 289 600 240Z" fill="#16424b" stroke="#38877e" stroke-width="3"/>
+  <path d="M600 240Q680 289 768 308V425Q768 578 600 670Z" fill="#113340"/>
+  <path d="m505 441 62 62 130-140" fill="none" stroke="url(#edge)" stroke-width="38" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
