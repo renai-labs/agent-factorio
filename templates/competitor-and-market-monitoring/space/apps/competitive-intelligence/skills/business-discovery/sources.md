@@ -14,7 +14,7 @@ Reuse the source inventory. Ordinary checks read only approved URLs and feeds; d
 
 ## Only for selected signals
 
-- **Launches and reviews:** prefer Crawl4AI `producthunt_launches_today`, `producthunt_product_detail`, `trustpilot_business_reviews` or the relevant public review source. Use the connected Product Hunt or GitHub app for selected products or releases if needed. Read public release feeds without requiring a GitHub account.
+- **Launches and reviews:** prefer Crawl4AI `producthunt_launches_today`, `producthunt_product_detail`, `trustpilot_business_reviews` or the relevant public review source. Use the connected Product Hunt app for selected products if needed. Read public release feeds directly. For connected GitHub repositories use only the native channel and its authorized `gh` reads. Check `channel_install_list` and `repository_list`; never request a GitHub registry app, register a webhook or reroute a repository for monitoring.
 - **Hiring and expansion:** PredictLeads `companies_job_openings` or managed TheirStack `jobs_search`; record roles and locations in aggregate. Never collect applicant or employee profiles.
 - **Social and advertising:** managed X `search_posts_recent`, YouTube `channel_videos_uploads`, Meta Ad Library `advertiser`. Use only approved public accounts and read operations. A new ad is evidence of messaging, not proof of spend or conversion.
 - **SEO:** managed SpyFu `google_domain_ranked_keywords` or SerpApi `google_light`. Pin query, locale, device and observation method. Search position varies; avoid extrapolating traffic from a rank.
