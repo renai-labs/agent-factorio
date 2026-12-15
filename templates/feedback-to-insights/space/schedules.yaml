@@ -1,0 +1,40 @@
+collect-feedback:
+  name: Collect customer feedback
+  agent: feedback-analyst
+  cron: "0 */6 * * *"
+  timeZone: UTC
+  enabled: false
+  message: >-
+    For confirmed scheduled sources bound to this timed run, use feedback-collection and the saved
+    per-source cursors. Reconcile new evidence into Space Drive. Check only authorized alert rules.
+    No historical notifications or automatic tickets. Stop if setup or run identity is unconfirmed.
+weekly-insights:
+  name: Weekly feedback insights
+  agent: feedback-analyst
+  cron: "0 9 * * 1"
+  timeZone: UTC
+  enabled: false
+  message: >-
+    For confirmed weekly routes compare the last two complete local weeks from Drive. Highlight
+    customer reach, blockers, emerging themes and the next decisions. Check coverage and apply
+    each weekly delivery policy. Stop if setup or run identity is unconfirmed.
+monthly-trends:
+  name: Monthly feedback trends
+  agent: feedback-analyst
+  cron: "0 9 1 * *"
+  timeZone: UTC
+  enabled: false
+  message: >-
+    Compare the last two completed local calendar months for confirmed monthly routes. Explain
+    segment and source mix changes, long-running themes and response to releases. Use monthly
+    permissions only. Stop if setup or run identity is unconfirmed.
+check-resolutions:
+  name: Check feedback after releases
+  agent: feedback-analyst
+  cron: "0 8 * * 1"
+  timeZone: UTC
+  enabled: false
+  message: >-
+    For confirmed resolution checks, re-read linked tickets and shipment evidence. Compare
+    comparable feedback before and after verified fixes. Flag recurrence for review in Ren.
+    Never reopen or create issues automatically. Stop if setup or run identity is unconfirmed.
