@@ -1,6 +1,8 @@
 # Use the person's existing connections
 
-Inspect `space_profiles`, `app_list`, `channel_install_list` and `channel_mapping_list` as relevant. Resolve requested apps with `app_registry_list` and `app_get`. Verify account and actual tools in this space. When missing, call `app_request_connect` for just the selected app, wait for confirmation and try the relevant read again. Never ask for credentials in chat. Unsupported actions stay manual. A provider's public API may support operations its connected MCP does not.
+For GitHub Issues use only the native GitHub channel. Check `channel_install_list`, `channel_mapping_list` and `repository_list`. Use authorized `gh` operations on the confirmed repository. If necessary request `channel_install_request_connect` with `provider: github`, the installed agent ID and no triggers for an unlinked repository. Preserve existing mappings. Never request a GitHub registry app or separate webhook.
+
+For other apps inspect `space_profiles` and `app_list`. Resolve requested apps with `app_registry_list` and `app_get`. Verify account and actual tools in this space. When missing, call `app_request_connect` for just the selected app, wait for confirmation and try the relevant read again. Never ask for credentials in chat. Unsupported actions stay manual. A provider's public API may support operations its connected MCP does not.
 
 | Source | What to check |
 | --- | --- |
