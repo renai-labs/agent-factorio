@@ -1,0 +1,12 @@
+---
+name: market-research
+description: Monitor product launches, industry shifts, partnerships and selected public signals, reconciling multiple stories about one event.
+---
+
+Read the selected topics, markets, watchlist, exclusions and limits. Use `business-discovery/sources.md`. Search for changes in the category as well as named competitors. Include alternatives entering from another segment. Use the last complete cutoff with a bounded overlap for late coverage. Note uncovered time when a source cannot search the entire interval.
+
+1. Read official release and newsroom feeds through managed Crawl4AI. Search Brave News for product aliases, buyer problems, adjacent sectors and local terms. Use managed PredictLeads for targeted company news, financing, partnerships or hiring when selected. Resolve source URLs and verify the company. Provider matches, syndicated announcements and search snippets alone do not establish a fact.
+2. Separate announcement, beta, availability, withdrawal and correction. Verify a launch in docs or a release note; check both parties to a partnership, a filing for a transaction or the relevant authority for a regulatory change. Record published, effective and observed dates separately. A funding announcement isn't revenue. An open role isn't a committed product. Social commentary and selected reviews may suggest a question, not establish market share or user sentiment across a whole population.
+3. Search `market-events.csv`, release records and pending leads by company, product, action, milestone, version, counterpart and date. Reuse an existing event key for translations, reposts and coverage of the same development. Keep the primary source first and attach distinct evidence in later checks. One press release quoted by ten outlets is one source. Prefer a dated official identifier. On ambiguity hold for review rather than merging unrelated rounds or launches.
+4. Save verified events with `website-monitoring/storage.md`. For a category event without one company use a reserved sector ID and exclude it from competitor counts. If news breaks early, record the announcement as such, not future availability. Backfilled stories may inform history but never trigger a new alert. Retractions should link to the affected event and prompt review of prior reports.
+5. Report the business implication, confidence and next evidence to check. Surface potential entrants through `competitor-discovery`. Don't expand scopes, buy data or publish findings from collection alone.

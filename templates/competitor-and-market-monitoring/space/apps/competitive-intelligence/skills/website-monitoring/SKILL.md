@@ -1,0 +1,11 @@
+---
+name: website-monitoring
+description: Check public pages, documentation and release feeds against verified snapshots, filtering incidental edits and retaining evidence across failed reads.
+---
+
+Use `business-discovery/sources.md` for managed reads and `storage.md` for the helper. Read the approved source inventory and budget first. Establish one owning stream for each field. The pricing check owns amounts and entitlements. News can corroborate a launch without creating a second announcement.
+
+1. On first use or a moved link, find the canonical page with managed Firecrawl. For normal runs fetch pinned pages with managed Tavily and public feeds through Crawl4AI. Match the original locale, plan, rendering and scope. Use Browser only for necessary interaction. Confirm the result is the expected product and page, not an error shell, consent banner, stale cached snippet or redirect to a different offering.
+2. Extract only stable facts for the selected sections. Drop tracking parameters, navigation, copyright years, relative dates, ordering, testimonial rotation, layout edits and experiment banners. Sort unordered sets. Preserve negation, exact quantities and conditions. Reuse the previous normalized value if a paraphrase means the same thing. For releases capture canonical version, availability, audience, publication date and effective date separately when known.
+3. Compare with the most recent verified observations. Reopen material differences on the primary page and corroborate surprising changes with docs, a release note or a repeated stable read. Confirm that a new URL reflects a new offering. If a page vanishes, check migration and redirects; require explicit discontinuation evidence before recording a withdrawal. Use a gap status for blocked, inconsistent or partial results. Preserve the old baseline and retry within policy.
+4. Validate the batch in preview. For a verified new feature without a previous comparable field, establish its first state; record a separate dated launch event only with evidence it actually launched during coverage. Use the same event key across release, product and news channels. Commit only approved checks. Analyze the changes with `competitive-analysis` before any notification. A changed field is not automatically a material event.

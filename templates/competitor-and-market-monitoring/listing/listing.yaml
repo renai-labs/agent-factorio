@@ -1,0 +1,32 @@
+categories:
+  usecases: [marketing, product, sales]
+worksWith:
+  firecrawl: Firecrawl
+  tavily: Tavily
+  exa: Exa
+  brave-search: Brave Search
+  crawl4ai: Crawl4AI
+  predictleads: PredictLeads
+  ren-browser: Browser
+  x: X
+  youtube: YouTube
+  meta-ad-library: Meta Ad Library
+  spyfu: SpyFu
+  serpapi: SerpApi
+  theirstack: TheirStack
+  product-hunt: Product Hunt
+  github: GitHub
+  notion: Notion
+  google-drive: Google Drive
+  google-docs: Google Docs
+  google-sheets: Google Sheets
+  slack: Slack
+  gmail: Gmail
+  linear: Linear
+  atlassian: Jira & Confluence
+examplePrompts:
+  - Here’s our website. Who else solves this problem for the same customers?
+  - Which competitors changed their prices or plan limits this month?
+  - Show me the biggest product launches this week and why they matter to us.
+  - What are our competitors’ customers consistently unhappy about?
+  - Make a sales battlecard comparing us with our closest competitor.

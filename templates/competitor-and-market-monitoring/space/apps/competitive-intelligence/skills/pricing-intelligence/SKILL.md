@@ -1,0 +1,11 @@
+---
+name: pricing-intelligence
+description: Compare prices, billing commitments, usage allowances and plan access on equivalent terms, including interactive pricing tables.
+---
+
+Read the selected market, customer scenario and limits. Use `business-discovery/sources.md` and `website-monitoring/storage.md`. Find the official price and terms through Firecrawl, read with managed Tavily or Crawl4AI, and inspect the live controls in Browser only if necessary. Verify labels after every toggle. Never proceed to checkout.
+
+1. For each relevant offer capture the plan, currency, locale, tax basis, payment schedule, minimum seats, commitment, usage unit, included quantity, overages and promotion conditions. Distinguish public list price from a temporary offer, starting price or custom quote. For a physical product, compare the same SKU, pack size and market, including shipping assumptions; use feature or profile facts for nonrecurring amounts rather than inventing a monthly price.
+2. Use a stable price key and basis for each comparable cohort. Save the non-discounted **total for the term** as a decimal string. “$40 per seat per month, billed annually” means `value: "480"`, `months: 12`, `unit: "seat"`. A month-to-month $49 plan has `months: 1`. Never treat switching the toggle as a discount. Do not convert currencies, mix billing units or compare differently taxed offers. Distinguish payment schedule, promotion and seat band in the key when needed.
+3. Record entitlements as separate feature keys scoped to the exact plan and market. Include the unit and reset period in each value. Model the owner's actual usage at a fixed workload: seats billed × unit cost plus overages and mandatory add-ons. Show both list and effective totals and all assumptions. Don't extrapolate through an unknown tier. A contact-sales offer is `quote`, not zero. Never calculate percentage growth from zero.
+4. Investigate plan renames, new tiers and removals using help docs and terms. A missing plan is unknown until confirmed. Only pair renamed plans when equivalence is verified. Recheck material changes with the same settings. Save conflicting reads as gaps. Report the old and new terms, absolute and percentage change where comparable, affected segment, and whether existing customers are covered or grandfathering is unknown.
