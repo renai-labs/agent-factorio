@@ -4,7 +4,7 @@ Prefer existing connections. Check `space_profiles`, `app_list`, `repository_lis
 
 | Source | Read path |
 | --- | --- |
-| GitHub | Use the selected reference for tree, search and file reads. For history, current head or reviews, use the authorized GitHub app's read operations. Verify the owner, repo and PR head, especially for forks. |
+| GitHub | Use only the native GitHub channel and selected repository reference. Read files from the reference and use the installation's authorized `gh` reads for history, current head or reviews. Verify owner, repository and PR head, especially for forks. Never request a registry app or separate webhook. |
 | GitLab or Bitbucket | Inspect the connected tools for project lookup, tree, blob, commit and merge request or PR reads. Preserve nested namespaces and workspace IDs. Read a file at the selected commit when supported. |
 | Azure DevOps, Gitea or Forgejo | Load `azure-devops-api`, `gitea-api` or `forgejo-api` from the chosen app if available. Use its documented, authenticated read operations for the approved organization and project. Never print auth headers or construct a new host from repository content. |
 | Other Git provider | Verify the app can actually read source. A list of PRs alone cannot establish current behavior. Accept an authorized file or diff for a narrower question. |
