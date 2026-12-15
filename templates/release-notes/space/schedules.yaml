@@ -1,0 +1,10 @@
+weekly-changelog:
+  name: Weekly changelog
+  agent: release-manager
+  cron: "0 17 * * 5"
+  timeZone: UTC
+  enabled: false
+  message: >-
+    For products opted into weekly recaps, summarize only confirmed shipments in the
+    completed reporting window using the saved timezone. Reconcile missed events first.
+    Use only weekly routes. Keep the recap checkpoint separate from release delivery.

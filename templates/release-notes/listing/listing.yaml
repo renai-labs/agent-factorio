@@ -1,0 +1,29 @@
+categories:
+  usecases: [engineering, product, marketing]
+worksWith:
+  github: GitHub
+  gitlab: GitLab
+  bitbucket: Bitbucket
+  azure-devops: Azure DevOps
+  gitea: Gitea
+  forgejo: Forgejo
+  render: Render
+  railway: Railway
+  circleci: CircleCI
+  argo-cd: Argo CD
+  aws-codepipeline: AWS CodePipeline
+  ren-browser: Browser
+  linear: Linear
+  atlassian: Jira
+  asana: Asana
+  slack: Slack
+  notion: Notion
+  google-docs: Google Docs
+  gmail: Gmail
+  resend: Resend
+  outlook: Outlook
+examplePrompts:
+  - What merged this week but hasn't reached production yet?
+  - Draft the release notes for v2.8 across web and mobile. Call out breaking API changes.
+  - Rewrite the customer update in our usual voice, under 500 characters.
+  - Send the engineering recap every Friday at 5 PM in Europe/Berlin.

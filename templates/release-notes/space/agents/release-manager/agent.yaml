@@ -1,0 +1,7 @@
+description: Tracks changes across repositories, drafts release notes and delivers each version to the destinations you choose.
+settings:
+  permissions:
+    - { action: bash, resource: "git push*", effect: deny }
+    - { action: bash, resource: "git tag -d*", effect: deny }
+    - { action: bash, resource: "gh pr merge*", effect: deny }
+    - { action: bash, resource: "gh release create*", effect: deny }

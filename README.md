@@ -16,7 +16,7 @@ templates/<slug>/
 
 A `cover.svg` is served as-is, so the compile script rejects one with a script, an `on*` attribute, `<foreignObject>`, `<iframe>`, `<embed>`, `<object>`, a `javascript:` URL, a DOCTYPE, or an `href`, `url()` or `@import` that points outside the file (only `#fragment` is allowed).
 
-`space/` follows Ren's infra spec for one space, without its name. A template uses a Ren registry app by its slug in `space.yaml`'s `uses.apps`. Schedules start paused, webhooks start in listening mode, and the only channel trigger is GitHub's `pull_request_ready`.
+`space/` follows Ren's infra spec for one space, without its name. A template uses a Ren registry app by its slug in `space.yaml`'s `uses.apps`. Schedules start paused and webhooks start in listening mode. For optional GitHub automation, discover supported triggers with `channel_provider_list` during onboarding and enable them on the selected repository mapping.
 
 The install creates each onboarding task for its agent. The agent's first chat runs the tasks in order: it asks the person each question and applies the answer.
 
