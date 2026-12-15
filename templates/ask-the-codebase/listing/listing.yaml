@@ -1,0 +1,23 @@
+categories:
+  usecases: [engineering, product, design]
+worksWith:
+  github: GitHub
+  gitlab: GitLab
+  bitbucket: Bitbucket
+  azure-devops: Azure DevOps
+  gitea: Gitea
+  forgejo: Forgejo
+  notion: Notion
+  atlassian: Jira & Confluence
+  google-docs: Google Docs
+  google-drive: Google Drive
+  linear: Linear
+  asana: Asana
+  clickup: ClickUp
+  slack: Slack
+  figma: Figma
+examplePrompts:
+  - I just joined. Give me a map of the codebase and three files to read first.
+  - Follow a checkout from the Buy button to the receipt email. Show me where each step happens.
+  - What would need to change if we made the display name optional? Check the API and its callers.
+  - Why did we move notifications to a queue? Find the original decision and any later changes.
