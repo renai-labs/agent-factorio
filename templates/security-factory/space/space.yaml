@@ -1,6 +1,6 @@
 description: Check dependency advisories, triage security reports and test proposed fixes.
 uses:
-  apps: [github, deepsec, osv-scanner]
+  apps: [deepsec, osv-scanner]
 settings:
   instructions: |
     Work in this security space only. Read memory.md first. Use the space ID on
