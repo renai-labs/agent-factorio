@@ -1,0 +1,55 @@
+check-websites:
+  name: Check competitor websites and releases
+  agent: competitive-analyst
+  cron: "0 6 * * *"
+  timeZone: UTC
+  enabled: false
+  message: >-
+    Verify the approved timed binding. Use website-monitoring to compare selected product pages,
+    positioning, docs and release feeds. Save verified observations, retain gaps and evaluate
+    only confirmed alert rules. Leave plan comparisons to the pricing job.
+check-pricing:
+  name: Compare competitor pricing and limits
+  agent: competitive-analyst
+  cron: "30 6 * * *"
+  timeZone: UTC
+  enabled: false
+  message: >-
+    Verify the approved timed binding. Use pricing-intelligence to check comparable plans, limits
+    and included features. Confirm material differences before recording or alerting.
+scan-market:
+  name: Scan product and market news
+  agent: competitive-analyst
+  cron: "0 7 * * *"
+  timeZone: UTC
+  enabled: false
+  message: >-
+    Verify the approved timed binding. Use market-research for the selected companies and topics.
+    Reconcile duplicate coverage and previous launches. Alert only on verified eligible events.
+weekly-digest:
+  name: Weekly competitor digest
+  agent: competitive-analyst
+  cron: "0 9 * * 1"
+  timeZone: UTC
+  enabled: false
+  message: >-
+    Verify the approved timed binding. Use intelligence-reporting for the last complete local week.
+    Show consequential moves, evidence and coverage gaps. Follow the weekly delivery policy only.
+monthly-analysis:
+  name: Monthly market analysis
+  agent: competitive-analyst
+  cron: "0 9 1 * *"
+  timeZone: UTC
+  enabled: false
+  message: >-
+    Verify the approved timed binding. Compare the last two complete local months with competitive-analysis.
+    Show persistent trends, pricing and feature shifts, and options. Follow the monthly delivery policy.
+discover-competitors:
+  name: Find emerging competitors
+  agent: competitive-analyst
+  cron: "0 8 1 * *"
+  timeZone: UTC
+  enabled: false
+  message: >-
+    Verify the approved timed binding. Use competitor-discovery for a bounded search beyond the watchlist.
+    Present verified candidates and overlap evidence in Ren for review. Never expand monitoring automatically.
