@@ -7,7 +7,9 @@ Read the current product's `automation.md` and exclusions. Accept pasted materia
 
 ## Connect only selected sources
 
-Inspect `space_profiles`, `app_list`, `channel_install_list` and `channel_mapping_list` where relevant. Verify actual account and tools, not just the listing. Search `app_registry_list` and `app_get` for requested missing apps. Use `app_request_connect` for the chosen app, wait and retry the scoped read. Never ask for tokens in chat. A team may use any subset of these sources:
+For GitHub Issues use only the native GitHub channel. Check `channel_install_list`, `channel_mapping_list` and `repository_list` and use authorized `gh` operations on the selected repository. If necessary request `channel_install_request_connect` with `provider: github`, the installed agent ID and no triggers for an unlinked repository. Never replace an existing mapping, request a GitHub registry app or create a separate GitHub webhook.
+
+For other sources inspect `space_profiles`, `app_list`, `channel_install_list` and `channel_mapping_list` where relevant. Verify actual account and tools, not just the listing. Search `app_registry_list` and `app_get` for requested missing apps. Use `app_request_connect` for the chosen app, wait and retry the scoped read. Never ask for tokens in chat. A team may use any subset of these sources:
 
 | Source | Read only the agreed scope |
 | --- | --- |
