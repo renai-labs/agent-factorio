@@ -1,0 +1,20 @@
+documentation-sync:
+  name: Sync documentation when repository events are unavailable
+  agent: documentation-maintainer
+  cron: "0 */6 * * *"
+  timeZone: UTC
+  enabled: false
+  message: >-
+    Verify this timed run and the approved fallback routes. Only for sources using scheduled sync,
+    compare the last completed revision with the selected branch or published release. Check the
+    affected docs and follow each route's draft policy. Leave incomplete comparisons retryable.
+documentation-audit:
+  name: Weekly documentation audit
+  agent: documentation-maintainer
+  cron: "0 9 * * 1"
+  timeZone: UTC
+  enabled: false
+  message: >-
+    Verify this timed run and the selected audit scopes. Compare documentation with the confirmed
+    product version. Report actionable discrepancies, evidence and coverage gaps in Ren. Do not
+    edit files, open PRs, send notifications or move any sync checkpoint.

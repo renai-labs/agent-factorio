@@ -1,0 +1,24 @@
+categories:
+  usecases: [engineering, product]
+worksWith:
+  github: GitHub
+  gitlab: GitLab
+  bitbucket: Bitbucket
+  mintlify: Mintlify
+  gitbook: GitBook
+  readme: ReadMe
+  notion: Notion
+  atlassian: Confluence
+  google-docs: Google Docs
+  firecrawl: Firecrawl
+  tavily: Tavily
+  crawl4ai: Crawl4AI
+  ren-browser: Browser
+  slack: Slack
+  gmail: Gmail
+examplePrompts:
+  - What needs updating in our docs after the last release?
+  - Check this pull request against our getting started guide.
+  - Find API examples that still use removed parameters.
+  - Show me the documentation changes before opening a draft PR.
+  - Audit the installation guide for incorrect commands and broken links.
