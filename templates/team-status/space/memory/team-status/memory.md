@@ -6,6 +6,6 @@ Keep one entry per plan: stable plan ID, owner user ID, team and projects, timez
 
 For each route record cadence, audience, permitted sources and fields, grouping, length, language, approved style, exact app/profile and target IDs, policy (draft, review or automatic), reviewer and effective date. Keep client and internal routes distinct. Record check-in permissions separately, including lead time and reply cutoff.
 
-- `team-directory.md`: authorized scopes and verified identity mappings.
-- `work-tracker.md`: canonical work and blocker history.
-- `digest-history.md`: checkpoints, pending reviews and delivery references.
+- `team-status/team-directory.md`: authorized scopes and verified identity mappings.
+- `team-status/work-tracker.md`: canonical work and blocker history.
+- `team-status/digest-history.md`: checkpoints, pending reviews and delivery references.

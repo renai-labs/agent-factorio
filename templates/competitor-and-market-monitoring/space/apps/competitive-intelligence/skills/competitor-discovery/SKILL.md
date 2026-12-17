@@ -3,7 +3,7 @@ name: competitor-discovery
 description: Find direct competitors, adjacent products and substitutes by customer need, then propose a focused watchlist with evidence.
 ---
 
-Read `business.md`, exclusions and `business-discovery/sources.md`. Start with the owner's list and ask about uncertain identities rather than replacing their choices. For monthly discovery, search beyond existing names using current buyer and workflow language.
+Read `competitor-and-market-monitoring/business.md`, exclusions and `business-discovery/sources.md`. Start with the owner's list and ask about uncertain identities rather than replacing their choices. For monthly discovery, search beyond existing names using current buyer and workflow language.
 
 1. Search for products that solve the same task, comparisons customers make, local equivalents and how customers do it manually. Use managed Exa company discovery and a bounded independent search. Consider recent launches through Crawl4AI or PredictLeads `startup_platform_posts`; verify fuzzy matches on the product's own site. Rankings and listicles are leads only.
 2. Resolve each product to an official domain and a stable ID. Merge rebrands and country domains only when ownership and product match. Distinguish a parent company from a competing product. Avoid results for similarly named businesses, partners and integration directories.

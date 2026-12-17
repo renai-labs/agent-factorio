@@ -3,7 +3,7 @@ name: activity-collection
 description: Gather scoped evidence from the team's chosen tools for a standup, recap or catch-up. Ask optional check-in questions only in the authorized check-in job.
 ---
 
-Read `memory.md`, `team-directory.md`, `work-tracker.md` and `digest-history.md` in the selected space. Identify the plan, projects, audience and allowed accounts. Look up actual tool capabilities for this run. Never connect additional apps or broaden a query to compensate for missing access.
+Read `team-status/memory.md`, `team-status/team-directory.md`, `team-status/work-tracker.md` and `team-status/digest-history.md` in the selected space. Identify the plan, projects, audience and allowed accounts. Look up actual tool capabilities for this run. Never connect additional apps or broaden a query to compensate for missing access.
 
 ## Fix the time window before reading
 

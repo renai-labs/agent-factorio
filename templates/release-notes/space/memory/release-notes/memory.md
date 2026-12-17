@@ -10,4 +10,4 @@
 
 For each route store product, edition type (release or weekly), audience, app/profile, exact destination ID, supported operations, policy (draft, review or automatic), reviewer Ren IDs and format limits. Record connection gaps. A source mapping never authorizes posting to that channel. Never store secrets, webhook URLs or raw payloads.
 
-Read `products.md` for source boundaries, `writing-style.md` for audience preferences and `release-history.md` for checkpoints and draft references. Store exact drafts and receipts separately as described there. Keep everything scoped to this space.
+Read `release-notes/products.md` for source boundaries, `release-notes/writing-style.md` for audience preferences and `release-notes/release-history.md` for checkpoints and draft references. Store exact drafts and receipts separately as described there. Keep everything scoped to this space.

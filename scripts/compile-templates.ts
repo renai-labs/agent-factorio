@@ -59,6 +59,7 @@ async function cover(slug: string, listingDir: string) {
 }
 
 const templates = []
+const skills = new Map<string, string>()
 const source = join(root, "templates")
 for (const entry of (await readdir(source, { withFileTypes: true })).sort((a,b) => a.name.localeCompare(b.name))) {
   const slug = entry.name
@@ -78,6 +79,16 @@ for (const entry of (await readdir(source, { withFileTypes: true })).sort((a,b) 
   const header = decodePage(Bun.YAML.parse(page[1] ?? ""))
   const result = await InfraFolder.template(join(dir, "space"))
   if (result.kind !== "template") throw new Error(`${slug}: ${JSON.stringify(result.problems)}`)
+  // Ren installs memory into spaces that already have some and keeps what is there, so each template owns one folder.
+  const outside = Object.keys(result.fragment.memory).filter((path: string) => !path.startsWith(`${slug}/`))
+  if (outside.length) throw new Error(`${slug}: put memory files in space/memory/${slug}/: ${outside.join(", ")}`)
+  // Skill names are unique in an organization, so two templates with one name would rename one of them on install.
+  for (const app of Object.values(result.fragment.apps) as Array<{ skills: Record<string, unknown> }>)
+    for (const skill of Object.keys(app.skills)) {
+      const owner = skills.get(skill)
+      if (owner) throw new Error(`${slug}: skill ${skill} is also in ${owner}; give it a name unique to this template`)
+      skills.set(skill, slug)
+    }
   const onboardingDir = join(dir, "onboarding")
   const onboarding: Record<string, unknown> = {}
   const tasks = await readdir(onboardingDir, { withFileTypes: true }).catch(() => [])

@@ -3,7 +3,7 @@ name: competitive-analysis
 description: Assess which verified changes affect a specific buyer, compare offerings and prepare opportunities or sales battlecards with evidence.
 ---
 
-Start with the decision in `business.md`. Read the relevant Drive rows and time window using `website-monitoring/storage.md`. Confirm the sample, freshness and coverage. Compare like-for-like customers, geography, purchase terms and availability. Check both sides before claiming an advantage. One competitor's action is not a reason to copy it.
+Start with the decision in `competitor-and-market-monitoring/business.md`. Read the relevant Drive rows and time window using `website-monitoring/storage.md`. Confirm the sample, freshness and coverage. Compare like-for-like customers, geography, purchase terms and availability. Check both sides before claiming an advantage. One competitor's action is not a reason to copy it.
 
 ## Evaluate a move
 
