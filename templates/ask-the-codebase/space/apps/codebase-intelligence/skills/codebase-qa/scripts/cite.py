@@ -46,11 +46,11 @@ def citation(args):
         raise SystemExit('Anchor not found in the cited range. Recheck the source.')
 
     project = f'{owner}/{repo}'
-    url = None
-    if args.commit:
-        lines = f'L{args.start}' if args.start == args.end else f'L{args.start}-L{args.end}'
-        url = f'https://github.com/{quote(project)}/blob/{args.commit}/{quote(args.path)}#{lines}'
-    return dict(repository=project, revision=args.commit or prefix, path=args.path,
+    # GitHub resolves the 12-digit snapshot prefix in a blob URL, so the link stays pinned without the full commit.
+    revision = args.commit or prefix
+    lines = f'L{args.start}' if args.start == args.end else f'L{args.start}-L{args.end}'
+    url = f'https://github.com/{quote(project)}/blob/{revision}/{quote(args.path)}#{lines}'
+    return dict(repository=project, revision=revision, path=args.path,
                 start=args.start, end=args.end, url=url)
 
 

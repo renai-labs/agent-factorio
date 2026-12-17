@@ -57,6 +57,7 @@ class Feedback(unittest.TestCase):
         self.assertEqual(len(self.rows('records/2026-11.csv')), 5)
         top = again['ranking'][0]
         self.assertEqual((top['mentions'], top['customers'], top['unmatched']), (4, 2, 1))
+        self.assertEqual((top['raw_mentions'], top['paying_customers'], top['unknown_plan_customers']), (5, 0, 2))
         self.assertEqual(top['trend'], 'new')
 
     def test_two_issues_per_message_revisions_and_quoted_csv(self):
@@ -92,6 +93,7 @@ class Feedback(unittest.TestCase):
                                         segments=['agency'], revenue_bands=['high']), self.root)
         self.assertEqual(targeted['ranking'][0]['theme_id'], 'login')
         self.assertEqual(targeted['ranking'][0]['churn_customers'], 1)
+        self.assertEqual(targeted['ranking'][0]['paying_customers'], 1)
         self.assertEqual(targeted['ranking'][0]['blockers'], 1)
         self.assertTrue((self.root / 'customers.csv').is_file())
 

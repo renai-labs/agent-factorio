@@ -3,7 +3,7 @@ name: ticket-planning
 description: Break an accepted spec or a small request into independently testable tickets and reuse matching work from the backlog.
 ---
 
-Start from an accepted spec revision, an existing PRD the person identifies as approved, or the short brief for a tickets-only request. Keep the selected project's ticket format. Read the duplicate findings from `product-research` and the previous mapping in `ticket-history.md`.
+Start from an accepted spec revision, an existing PRD the person identifies as approved, or the short brief for a tickets-only request. Keep the selected project's ticket format. Read the duplicate findings from `product-research` and the previous mapping in `specs-and-ticket-planning/ticket-history.md`.
 
 Prefer the smallest end-to-end change that demonstrates one outcome. Keep validation and tests with that change. Split shared prerequisites, incompatible migrations, separately releasable changes or distinct owners only when useful. Don't generate one ticket per file, an empty umbrella or a generic QA task by default. A small request can be one ticket.
 

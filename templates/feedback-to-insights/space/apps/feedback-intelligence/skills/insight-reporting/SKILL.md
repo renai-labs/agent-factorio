@@ -3,7 +3,7 @@ name: insight-reporting
 description: Answer feedback questions and prepare evidence-linked weekly briefs, monthly comparisons and urgent alerts for each approved audience.
 ---
 
-Read the product's scope, `priorities.md`, `automation.md` and the latest complete Drive records. Check collection cutoffs through the requested end. If a feed is incomplete, offer a clearly limited answer in Ren with the affected source and period, not an automatic report. A question or preview never changes the dataset or sends anything.
+Read the product's scope, `feedback-to-insights/priorities.md`, `feedback-to-insights/automation.md` and the latest complete Drive records. Check collection cutoffs through the requested end. If a feed is incomplete, offer a clearly limited answer in Ren with the affected source and period, not an automatic report. A question or preview never changes the dataset or sends anything.
 
 1. Lead with a specific user problem and the decision it informs. State the date window, included sources and sampling limits. Use `feedback-prioritization` for verified counts. Count conversations by distinct `(source, record_id)` where that ID represents a conversation. Never sum per-theme customer counts as total reach. Report unique customers, mentions, unmatched evidence and source mix separately. A quiet feed is not evidence of improved satisfaction.
 2. For each leading theme show the affected workflow, severity, change from the comparable period and representative evidence links where allowed. Include contradictory evidence or a plausible alternative explanation. Separate observations from interpretations and proposed remedies. Use sanitized paraphrases, not invented quotes. Explain why a theme outranks another under this team's rules.

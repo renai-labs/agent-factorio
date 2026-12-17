@@ -6,6 +6,6 @@ For a chat's native GitHub archive, pass the exact selected reference root endin
 python3 -I scripts/cite.py --root "$REFERENCE" --path 'src/cart.ts' --start 18 --end 23 --anchor 'cartTotal('
 ```
 
-This returns the repository, snapshot prefix, path, range and a null URL. If the same repository's provider confirms the full commit for that snapshot, add `--commit "$FULL_SHA"` to generate a permalink. A prefix match is a consistency check, not a way to discover the rest of a commit. Never pad a hash or substitute a different revision. Do not use this helper to inspect unapproved paths.
+This returns the repository, snapshot prefix, path, range and an HTTPS permalink pinned to that prefix; GitHub resolves it to the snapshot commit. Use the returned `url` as the link. If the provider already confirmed the full commit, `--commit "$FULL_SHA"` uses it instead; it must start with the prefix. Never pad a hash or substitute a different revision. Do not use this helper to inspect unapproved paths.
 
 For a different host or layout, or if Python is unavailable, read the numbered source directly and use a verified provider permalink or a path and symbol. A snippet without a revision can only support claims about the snippet. A successful check verifies location, not execution, intent or access rights.

@@ -8,6 +8,7 @@ Templates for [Ren](https://useren.ai). Each template adds agents, a factory, sc
 ```
 templates/<slug>/
   space/                       native Ren space files: space.yaml, agents/, channels.yaml, schedules.yaml, webhooks.yaml, memory/
+    memory/<template-slug>/    the template's memory files, memory.md first; agents refer to them by this path
     apps/<slug>/               a custom app: app.yaml and skills/<slug>/SKILL.md, no MCPs or credentials
   listing/                     listing.yaml (categories, examplePrompts), page.mdx (title, description, body)
                                and an optional cover: cover.svg, .png, .jpg or .webp, under 2 MiB, 4:3
@@ -18,7 +19,9 @@ A `cover.svg` is served as-is, so the compile script rejects one with a script, 
 
 `space/` follows Ren's infra spec for one space, without its name. A template uses a Ren registry app by its slug in `space.yaml`'s `uses.apps`. Schedules start paused and webhooks start in listening mode. For optional GitHub automation, discover supported triggers with `channel_provider_list` during onboarding and enable them on the selected repository mapping.
 
-The install creates each onboarding task for its agent. The agent's first chat runs the tasks in order: it asks the person each question and applies the answer.
+Templates install into new and existing spaces, so the compile script requires two things. Memory lives in `space/memory/<template-slug>/`, where it never meets another template's files; Ren adds only files a space does not have yet. A skill name is unique across all templates, because skill names are unique in an organization.
+
+The install creates each onboarding task for its agent. Ren opens the first chat with the agent of the first task, which runs the tasks in order: it asks the person each question and applies the answer.
 
 ## Compile
 

@@ -4,7 +4,7 @@ agent: fixer
 ---
 Connect PostHog to the fixer through the PostHog app. You set up both ends yourself; the owner only picks what to watch.
 
-1. List the PostHog projects you can read, and ask the owner which one to watch. Switch to it, and save the project's name and ID in space memory, in `memory.md`.
+1. List the PostHog projects you can read, and ask the owner which one to watch. Switch to it, and save the project's name and ID in space memory, in `bug-fixer/memory.md`.
 2. Ask the owner what sends an error to the fixer. Offer these events, and let them pick one or more:
    - A new issue: `$error_tracking_issue_created`
    - A reopened issue: `$error_tracking_issue_reopened`

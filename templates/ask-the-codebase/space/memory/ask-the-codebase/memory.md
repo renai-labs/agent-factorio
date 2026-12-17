@@ -6,7 +6,7 @@ Record the owner's verified Ren identity, selected repository aliases and bounda
 
 Use this space's ID for all five files. Keep only short facts cleared for the whole space. Check the revision and source before relying on any note. Do not store code, secrets, message contents, local paths or personal history.
 
-- `repositories.md`: selected repositories, responsibility, branch and observed revision.
-- `architecture.md`: verified boundaries, entry points and paths across components.
-- `conventions.md`: patterns and documented development commands.
-- `glossary.md`: product terminology mapped to code.
+- `ask-the-codebase/repositories.md`: selected repositories, responsibility, branch and observed revision.
+- `ask-the-codebase/architecture.md`: verified boundaries, entry points and paths across components.
+- `ask-the-codebase/conventions.md`: patterns and documented development commands.
+- `ask-the-codebase/glossary.md`: product terminology mapped to code.
