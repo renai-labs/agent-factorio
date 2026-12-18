@@ -99,13 +99,17 @@ def main():
         })
     newer.sort(key=lambda item: key(item['version']))
 
-    # The newest eligible release of each major (or 0.x minor) between current and target: upgrade through these in order.
+    target = next((item['version'] for item in reversed(newer) if item['eligible']), None)
+    # Candidate stops: the newest eligible release of each major between current and target. All 0.x releases form one
+    # group, because fast-moving 0.x packages would otherwise give dozens of stops; the migration guide decides which
+    # stops are required. breakingSteps still counts every major and 0.x minor crossed.
     chain = {}
     for item in newer:
         if item['eligible']:
-            group = key(item['version'])[:2] if key(item['version'])[0] == 0 else key(item['version'])[:1]
-            chain[group] = item['version']
-    target = next((item['version'] for item in reversed(newer) if item['eligible']), None)
+            chain[key(item['version'])[0]] = item['version']
+    crossed = {key(item['version'])[:2] if key(item['version'])[0] == 0 else key(item['version'])[:1]
+               for item in newer if target and key(item['version']) <= key(target)}
+    crossed.discard(key(args.current)[:2] if key(args.current)[0] == 0 else key(args.current)[:1])
     details = {}
     for version in {target, default} - {None}:
         try:
@@ -120,7 +124,7 @@ def main():
         'currentDeprecated': bool(installed.get('isDeprecated')), 'registryDefault': default,
         'latestEligible': target,
         'targetAdvisories': [item['id'] for item in details.get(target, {}).get('advisoryKeys', [])],
-        'majorChain': [chain[group] for group in sorted(chain)], 'links': links,
+        'majorChain': [chain[group] for group in sorted(chain)], 'breakingSteps': len(crossed), 'links': links,
         'cooldownDays': args.cooldown, 'newer': newer[-60:], 'newerTotal': len(newer),
     }
     print(json.dumps(report, indent=1))

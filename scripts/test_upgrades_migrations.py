@@ -94,6 +94,7 @@ class Versions(unittest.TestCase):
         self.assertEqual([item['version'] for item in report['newer']], ['15.5.9', '16.0.0', '16.1.0', '16.2.0'])
         self.assertEqual(report['latestEligible'], '16.1.0')
         self.assertEqual(report['majorChain'], ['15.5.9', '16.1.0'])
+        self.assertEqual(report['breakingSteps'], 1)
         self.assertEqual(report['registryDefault'], '16.2.0')
         self.assertFalse(next(item for item in report['newer'] if item['version'] == '16.2.0')['eligible'])
         self.assertEqual([item['kind'] for item in report['newer']], ['patch', 'major', 'major', 'major'])
@@ -109,6 +110,7 @@ class Versions(unittest.TestCase):
         _, django = self.run_versions('--system', 'pypi', '--name', 'django', '--current', '4.2.11')
         self.assertEqual([item['version'] for item in django['newer']], ['4.2.30', '5.0', '5.2.20', '6.1.4', '6.1.4.post1'])
         self.assertEqual(django['majorChain'], ['4.2.30', '5.2.20', '6.1.4'])
+        self.assertEqual(django['breakingSteps'], 2)
         # A release without a publish date has unknown age and is never treated as past the cooldown.
         undated = next(item for item in django['newer'] if item['version'] == '6.1.4.post1')
         self.assertEqual((undated['ageDays'], undated['eligible']), (None, False))
@@ -117,9 +119,11 @@ class Versions(unittest.TestCase):
         self.assertEqual(boot['majorChain'], ['3.5.16'])
         _, lib = self.run_versions('--system', 'go', '--name', 'github.com/acme/lib', '--current', 'v0.4.0')
         self.assertEqual([item['version'] for item in lib['newer']], ['v0.4.2', 'v0.5.0', 'v0.6.1'])
-        # Before 1.0 each minor is breaking, so each one is its own step.
+        # Before 1.0 each minor is breaking and counted, but all 0.x releases are one candidate stop: the migration
+        # guide decides which intermediate stops are required.
         self.assertEqual([item['kind'] for item in lib['newer']], ['patch', 'major', 'major'])
-        self.assertEqual(lib['majorChain'], ['v0.4.2', 'v0.5.0', 'v0.6.1'])
+        self.assertEqual(lib['majorChain'], ['v0.6.1'])
+        self.assertEqual(lib['breakingSteps'], 2)
 
     def test_deprecated_targets_and_unknown_current_versions(self):
         _, pad = self.run_versions('--system', 'npm', '--name', 'left-pad', '--current', '0.0.3')

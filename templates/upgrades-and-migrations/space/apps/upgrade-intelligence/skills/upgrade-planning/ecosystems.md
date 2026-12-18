@@ -18,6 +18,8 @@ Use the project's own manager and the version it pins (`packageManager` in packa
 | NuGet (`nuget`) | `*.csproj`, `packages.lock.json`, `Directory.Packages.props` | `dotnet list package --outdated`, `dotnet list package --vulnerable --include-transitive` | `dotnet add package Name --version VERSION`, or edit central package versions | `dotnet nuget why` (SDK 8.0.4xx and later) |
 | Bundler (`rubygems`) | `Gemfile.lock` | `bundle outdated`, `bundle audit` if installed | `bundle update gem --conservative` | `bundle exec gem dependency gem --reverse-dependencies` |
 
+After every add, up or update, read the lockfile and check it resolves the **planned** version. A range such as `^1.20.0` can resolve to a newer release inside the cooldown. Use an exact version in the command (`pkg@1.20.0`), then restore the project's range style only if the lockfile keeps the planned version; when finishing a bot's pull request, start from the bot's lockfile.
+
 Never use `npm audit fix --force`, `--legacy-peer-deps`, `--force` installs or similar commands that resolve conflicts by ignoring them. A peer conflict is information: upgrade the coupled package too, or defer.
 
 Runtimes and tools also live outside manifests: `engines`, version files, Dockerfile `FROM` lines, CI setup steps such as `actions/setup-node` and `setup-python`, and `.github/workflows/*.yml` matrix values. Changing CI configuration or workflow files needs the owner's approval.
