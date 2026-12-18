@@ -1,0 +1,10 @@
+weekly-metrics-digest:
+  name: Weekly metrics digest
+  agent: metrics-analyst
+  cron: "0 9 * * 1"
+  timeZone: UTC
+  enabled: false
+  message: >-
+    Verify this timed run with digest-writing. Build the weekly metrics digest for the last fully closed week from the
+    saved metric definitions, check tracking health first, and deliver it to the saved destination. Say plainly when
+    nothing needs attention. Never deliver the same week twice.
