@@ -9,10 +9,10 @@ A flaky test passes and fails on the same code. Find the reason; never make it p
 
 Collect evidence of both outcomes at the same commit: attempts of the same run, recent runs on the base branch and other pull requests, and the team's flaky-test source if connected (Trunk, Buildkite Test Engine, CircleCI test insights or Bitrise test results). Record the failure rate as failures over runs, with dates.
 
-Reproduce locally from a disposable checkout of the failing commit. Run from this skill's directory:
+Reproduce locally from a disposable checkout of the failing commit inside the workspace, not `/tmp`. Run from this skill's directory:
 
 ```sh
-python3 -I scripts/repeat.py --runs 20 --timeout 300 --budget 1200 --out "$TMP/flake" -- npm test -- tests/checkout.test.ts
+python3 -I scripts/repeat.py --runs 20 --timeout 300 --budget 1200 --out flake-runs -- npm test -- tests/checkout.test.ts
 ```
 
 The command runs without a shell. Put pipes, `cd` or variables in a script you wrote and pass that. Compare the failure signatures: several different signatures can mean several problems. If it never fails, vary one factor at a time with `--env` and the test runner's options: random order and seed, parallel workers, single worker, the whole file or suite instead of one test, a constrained CPU, `TZ`, `LANG` and a date near midnight or a month end. Rerun on CI only within the saved limit.

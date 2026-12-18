@@ -8,7 +8,7 @@ Start from a `ci-diagnosis` result. Read `ci-fixer/memory.md` for the mode and l
 ## 1. Prepare
 
 1. Re-read the pull request's head commit. If it moved since the diagnosis, diagnose the new commit instead.
-2. Clone the approved repository into a disposable directory with the installation's `git` access and check out the failing commit. Never run code from a fork or an unknown author without the owner's approval, and then without credentials.
+2. Clone the approved repository into a disposable directory inside the workspace, not `/tmp`, which is small in the sandbox, with the installation's `git` access, and check out the failing commit. Check free space with `df -h .` before installing; a full disk is an environment failure, not the bug. Never run code from a fork or an unknown author without the owner's approval, and then without credentials.
 3. Read the failing job's configuration at that commit with `ci-diagnosis/providers.md`. Check what the sandbox has (`node -v`, `python3 --version`, `go version`, `java -version`, `docker info` and the package manager) before choosing commands. Install the job's pinned runtime with the project's version manager or lockfile when possible. If a required service or runtime is unavailable, name it and say what that leaves unverified.
 
 ## 2. Reproduce
