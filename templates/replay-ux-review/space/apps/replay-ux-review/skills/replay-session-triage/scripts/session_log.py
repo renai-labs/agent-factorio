@@ -77,7 +77,8 @@ def describe(row):
     on = f" on {where}" if where else ""
     target = element(row.get("chain"))
     if event == "$pageview":
-        return f"opened {where or row.get('url') or 'a page'}"
+        title = cut(row.get("title")) if row.get("title") else ""
+        return f"opened {where or row.get('url') or 'a page'}" + (f' (page title "{title}")' if title else "")
     if event == "$pageleave":
         return None
     if event == "$rageclick":
@@ -91,7 +92,7 @@ def describe(row):
     if event == "$exception":
         types, values = listed(row.get("exception_types")), listed(row.get("exception_values"))
         named = "; ".join(f"{t}: {cut(v)}" for t, v in zip(types or ["Error"], values or [""]))
-        return f"error shown to the code: {named}{on}"
+        return f"error in the page's code (not necessarily shown to the user): {named}{on}"
     if event and not event.startswith("$"):
         return f"event {cut(event)}{on}"
     return None

@@ -10,7 +10,7 @@ Work one session at a time. Text is cheap; video is not, so settle what the time
 Pull the session's events with the PostHog app's SQL tool (`execute-sql`) and the saved `project_id`, bounded to the session's day:
 
 ```sql
-SELECT timestamp, event, properties.$current_url AS url, properties.$event_type AS event_type,
+SELECT timestamp, event, properties.$current_url AS url, properties.title AS title, properties.$event_type AS event_type,
     elements_chain AS chain, properties.$exception_types AS exception_types,
     properties.$exception_values AS exception_values
 FROM events
@@ -28,7 +28,7 @@ Add the session's console errors and warnings from `session-recording-console-lo
 python3 -I scripts/session_log.py < session.json
 ```
 
-It prints one line per action and response, with seconds from the start of the recording.
+It prints one line per action and response, with seconds from the start of the recording. Page titles show on page views: a title such as "Not found" or "Error" is how a broken link or a failed page shows up in the timeline.
 
 ## 2. Read it like a reviewer
 
