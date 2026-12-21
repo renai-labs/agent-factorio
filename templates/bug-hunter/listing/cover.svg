@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <title>Bug Hunter</title>
+  <defs>
+    <radialGradient id="night" cx="50%" cy="40%" r="68%">
+      <stop stop-color="#49312a"/><stop offset=".56" stop-color="#211a20"/><stop offset="1" stop-color="#100f15"/>
+    </radialGradient>
+    <linearGradient id="amber" x2=".24" y2="1">
+      <stop stop-color="#ffd579"/><stop offset="1" stop-color="#ff773e"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#night)" d="M0 0h1200v900H0z"/>
+  <rect x="426" y="291" width="348" height="348" rx="88" fill="#120d12" opacity=".45"/>
+  <rect x="426" y="276" width="348" height="348" rx="88" fill="url(#amber)" stroke="#ffeab0" stroke-opacity=".38" stroke-width="3"/>
+  <g fill="none" stroke="#26171a" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M487 390v-29q0-23 23-23h29m122 0h29q23 0 23 23v29m0 120v29q0 23-23 23h-29m-122 0h-29q-23 0-23-23v-29"/>
+    <path d="M580 399l-17-24m57 24 17-24m-80 65-30-17m25 43h-32m37 27-29 21m115-74 30-17m-25 43h32m-37 27 29 21"/>
+    <path fill="#26171a" d="M573 414a27 27 0 0 1 54 0zm-21 23h96v38a48 48 0 0 1-96 0z"/>
+    <path stroke="#ffab5a" stroke-width="12" d="M547 426h106m-53 1v56"/>
+  </g>
+</svg>
