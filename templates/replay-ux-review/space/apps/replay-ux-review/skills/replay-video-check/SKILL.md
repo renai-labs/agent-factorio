@@ -21,7 +21,7 @@ Render one window per session that covers all its moments, from 5 seconds before
 bash scripts/render.sh <recording.jsonl> <workspace>/replay/<session_id>/render <start seconds> <length seconds>
 ```
 
-It plays the recording in PostHog's headless player and captures it at 3 frames a second, cutting idle stretches. The first run installs a headless Chrome into `~/.cache/replay-ux-review`, which takes about a minute. A long session renders in about a tenth of its length.
+It plays the recording in PostHog's headless player and captures it at 3 frames a second, cutting idle stretches. The first run downloads PostHog's renderer from Ren's CDN, checks its sha256, and installs a headless Chrome into `~/.cache/replay-ux-review`, which takes about a minute. A long session renders in about a tenth of its length.
 
 ## 3. Look at each moment
 

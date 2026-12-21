@@ -22,7 +22,7 @@ ORDER BY timestamp
 LIMIT 1000
 ```
 
-Add the session's console errors and warnings from `session-recording-console-logs-list` when `session-recording-get` reports any. Save `{"started": ..., "columns": ..., "results": ..., "console": [...]}` to a file in the workspace and run from this skill's directory:
+Add the session's console errors and warnings from `session-recording-console-logs-list` when `session-recording-get` reports any. Some connections have that tool switched off; then leave `console` out, since `$exception` events already carry the errors the page's code raised. Save `{"started": ..., "columns": ..., "results": ..., "console": [...]}` to a file in the workspace and run from this skill's directory:
 
 ```sh
 python3 -I scripts/session_log.py < session.json

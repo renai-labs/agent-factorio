@@ -35,12 +35,13 @@ keys = sorted(int(s['blob_key']) for s in sources if s.get('source') == 'blob_v2
 if not keys:
     sys.exit('PostHog lists no blocks for this recording yet; recordings can take up to an hour to appear.')
 lines = 0
-with open(out, 'w') as handle:
+# Split on newlines only: compressed events hold raw bytes that str.splitlines() would also break on.
+with open(out, 'wb') as handle:
     for start in range(0, len(keys), BATCH):
         chunk = keys[start:start + BATCH]
-        body = get(f'{base}?source=blob_v2&start_blob_key={chunk[0]}&end_blob_key={chunk[-1]}').decode()
-        for line in body.splitlines():
+        body = get(f'{base}?source=blob_v2&start_blob_key={chunk[0]}&end_blob_key={chunk[-1]}')
+        for line in body.split(b'\n'):
             if line.strip():
-                handle.write(line.strip() + '\n')
+                handle.write(line.strip() + b'\n')
                 lines += 1
 print(json.dumps({'session_id': session, 'blocks': len(keys), 'events': lines, 'file': out}))

@@ -1,6 +1,6 @@
 name: Sync templates
 
-# Compiles templates/ on main, uploads each template's cover to templates/covers/ and replaces
+# Compiles templates/ on main, uploads each template's cover to templates/covers/ and assets to templates/assets/, and replaces
 # templates/catalog.json in the assets bucket, which Ren reads. The job runs in the catalog environment: only it can assume the template sync role
 # (infra/aws). Setup: infra/aws/README.md.
 
@@ -45,7 +45,7 @@ jobs:
           REN_REPO: ren
         run: |
           (cd ren && bun install --frozen-lockfile)
-          bun scripts/compile-templates.ts --out "$RUNNER_TEMP/catalog.json" --covers "$RUNNER_TEMP/covers"
+          bun scripts/compile-templates.ts --out "$RUNNER_TEMP/catalog.json" --covers "$RUNNER_TEMP/covers" --assets "$RUNNER_TEMP/assets"
 
       - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
         with:
@@ -61,6 +61,18 @@ jobs:
         run: |
           if [ -d "$RUNNER_TEMP/covers" ]; then
             aws s3 cp "$RUNNER_TEMP/covers" "s3://$ASSETS_BUCKET/templates/covers/" --recursive --cache-control 'public, max-age=31536000, immutable'
+          fi
+
+      # A template's assets are files its skills download and check by sha256; the path holds the hash, so they never
+      # change either. They are served as downloads, never as pages on the CDN's origin.
+      - name: Upload assets
+        env:
+          ASSETS_BUCKET: ${{ vars.ASSETS_BUCKET }}
+        run: |
+          if [ -d "$RUNNER_TEMP/assets" ]; then
+            aws s3 cp "$RUNNER_TEMP/assets" "s3://$ASSETS_BUCKET/templates/assets/" --recursive \
+              --content-type application/octet-stream --content-disposition attachment \
+              --cache-control 'public, max-age=31536000, immutable'
           fi
 
       - name: Upload catalog

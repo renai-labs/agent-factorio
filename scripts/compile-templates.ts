@@ -31,7 +31,40 @@ const svgRules: [RegExp, string][] = [
   [/@import\b/iu, "it has a CSS @import"],
 ]
 const assets = (process.env.TEMPLATE_ASSETS_URL ?? "https://cdn.useren.ai").replace(/\/+$/u, "")
-const args = parseArgs({ options: { out: { type: "string" }, covers: { type: "string" } } })
+const args = parseArgs({ options: { out: { type: "string" }, covers: { type: "string" }, assets: { type: "string" } } })
+
+// Large files a skill downloads at run time, such as a bundled tool, stay out of the catalog, which Ren caps at 2 MiB in
+// all. Each goes to templates/assets/<slug>/<sha256>/<name>, and the template must pin that sha256 somewhere in space/,
+// so a changed file cannot ship with a stale pin.
+const assetLimit = 20 * 1024 * 1024
+async function filesUnder(dir: string, prefix = ""): Promise<string[]> {
+  const entries = await readdir(join(dir, prefix), { withFileTypes: true }).catch(() => [])
+  const found: string[] = []
+  for (const entry of entries) {
+    const rel = prefix ? `${prefix}/${entry.name}` : entry.name
+    if (entry.isDirectory()) found.push(...(await filesUnder(dir, rel)))
+    else if (entry.isFile()) found.push(rel)
+    else throw new Error(`${rel}: only regular files`)
+  }
+  return found
+}
+async function publishAssets(slug: string, dir: string) {
+  const assetDir = join(dir, "assets")
+  const files = await filesUnder(assetDir)
+  if (!files.length) return
+  const space = (await Promise.all((await filesUnder(join(dir, "space"))).map((file) => readFile(join(dir, "space", file), "utf8")))).join("\n")
+  for (const file of files) {
+    if (!/^[A-Za-z0-9._-]+$/u.test(file)) throw new Error(`${slug}: an asset sits directly in assets/ with a plain file name: ${file}`)
+    const data = await readFile(join(assetDir, file))
+    if (data.length > assetLimit) throw new Error(`${slug}: assets/${file} is over 20 MiB`)
+    const sha = createHash("sha256").update(data).digest("hex")
+    if (!space.includes(sha)) throw new Error(`${slug}: assets/${file} has sha256 ${sha}, which nothing in space/ pins`)
+    if (args.values.assets) {
+      await mkdir(join(args.values.assets, slug, sha), { recursive: true })
+      await writeFile(join(args.values.assets, slug, sha, file), data)
+    }
+  }
+}
 
 async function cover(slug: string, listingDir: string) {
   const files = (await readdir(listingDir)).filter((name) => name.startsWith("cover."))
@@ -65,7 +98,7 @@ for (const entry of (await readdir(source, { withFileTypes: true })).sort((a,b) 
   const dir = join(source, slug)
   if (!entry.isDirectory()) throw new Error(`Expected a template directory: ${slug}`)
   for (const child of await readdir(dir, { withFileTypes: true })) {
-    if (!child.isDirectory() || !["space", "listing", "onboarding"].includes(child.name)) throw new Error(`Unexpected template entry: ${slug}/${child.name}`)
+    if (!child.isDirectory() || !["space", "listing", "onboarding", "assets"].includes(child.name)) throw new Error(`Unexpected template entry: ${slug}/${child.name}`)
   }
   const listingDir = join(dir, "listing")
   for (const name of await readdir(listingDir)) {
@@ -83,6 +116,7 @@ for (const entry of (await readdir(source, { withFileTypes: true })).sort((a,b) 
   for (const app of Object.values((result.fragment as { apps?: Record<string, { name: string }> }).apps ?? {}))
     if (app.name.trim().toLowerCase() === spaceName)
       throw new Error(`${slug}: the app "${app.name}" has the template's title; a new space gets that name and Ren refuses an app named like its space`)
+  await publishAssets(slug, dir)
   const onboardingDir = join(dir, "onboarding")
   const onboarding: Record<string, unknown> = {}
   const tasks = await readdir(onboardingDir, { withFileTypes: true }).catch(() => [])
