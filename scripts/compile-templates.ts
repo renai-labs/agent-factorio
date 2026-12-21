@@ -78,6 +78,11 @@ for (const entry of (await readdir(source, { withFileTypes: true })).sort((a,b) 
   const header = decodePage(Bun.YAML.parse(page[1] ?? ""))
   const result = await InfraFolder.template(join(dir, "space"))
   if (result.kind !== "template") throw new Error(`${slug}: ${JSON.stringify(result.problems)}`)
+  // An install into a new space names the space after the template, and Ren refuses an app named like its space.
+  const spaceName = header.title.trim().toLowerCase()
+  for (const app of Object.values((result.fragment as { apps?: Record<string, { name: string }> }).apps ?? {}))
+    if (app.name.trim().toLowerCase() === spaceName)
+      throw new Error(`${slug}: the app "${app.name}" has the template's title; a new space gets that name and Ren refuses an app named like its space`)
   const onboardingDir = join(dir, "onboarding")
   const onboarding: Record<string, unknown> = {}
   const tasks = await readdir(onboardingDir, { withFileTypes: true }).catch(() => [])

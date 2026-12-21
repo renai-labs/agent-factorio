@@ -17,7 +17,7 @@ Call `vision-requests-create` with every chosen session ID and one `inline` ques
 >
 > Moments: <the session's time ranges and questions from triage>
 
-When the questions differ by session, put each session's moments in the prompt under its session ID. Poll `vision-requests-get` with the returned `id` until `status` is `completed`, waiting a little longer between polls each time.
+When the questions differ by session, put each session's moments in the prompt under its session ID. Poll `vision-requests-get` with the returned `id` until `status` is `completed`, waiting a little longer between polls each time, for up to 15 minutes. A session still running after that stays text-only in this report, marked pending; record its session ID and the request `id` in `replay-ux-review/reviewed.md`, and read its result at the start of the next run instead of scanning it again.
 
 ## 3. Keep what is grounded
 

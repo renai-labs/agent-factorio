@@ -7,7 +7,7 @@ Work one session at a time. Text is cheap; video is not, so settle what the time
 
 ## 1. Build the timeline
 
-Pull the session's events with the PostHog app's SQL tool (`execute-sql`), bounded to the session's day:
+Pull the session's events with the PostHog app's SQL tool (`execute-sql`) and the saved `project_id`, bounded to the session's day:
 
 ```sql
 SELECT timestamp, event, properties.$current_url AS url, properties.$event_type AS event_type,
