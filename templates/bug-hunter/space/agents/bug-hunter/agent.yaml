@@ -1,0 +1,12 @@
+description: Tests live user journeys in Chromium, reproduces failures and tracks each bug once.
+settings:
+  permissions:
+    - action: bash
+      resource: git push*
+      effect: deny
+    - action: bash
+      resource: gh pr *
+      effect: deny
+    - action: bash
+      resource: gh issue *
+      effect: deny

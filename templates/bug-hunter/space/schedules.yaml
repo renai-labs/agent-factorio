@@ -1,0 +1,11 @@
+production-hunt:
+  name: Check live journeys
+  agent: bug-hunter
+  cron: "0 * * * *"
+  timeZone: UTC
+  enabled: false
+  message: >-
+    Read bug-hunter/memory.md and verify this timed run with hunt-production.
+    Follow the saved mode and budget. If polling for releases, skip browser work
+    unless a new production version or an unfinished release is verified.
+    Reproduce candidates and report only under the confirmed rules.

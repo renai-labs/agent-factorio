@@ -1,0 +1,13 @@
+categories:
+  usecases: [engineering, product]
+worksWith:
+  e2e: e2e
+  github: GitHub
+  slack: Slack
+  linear: Linear
+examplePrompts:
+  - Test search and filters on the live site without changing any data.
+  - Check newly shipped features first, then rotate through older journeys every hour.
+  - Only run a hunt after a successful production deployment.
+  - Can you reproduce the disappearing Save button on a narrow screen?
+  - Which journeys got slower over the last three releases?
