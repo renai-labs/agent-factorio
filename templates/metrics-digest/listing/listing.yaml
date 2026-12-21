@@ -1,0 +1,21 @@
+categories:
+  usecases: [product, marketing]
+worksWith:
+  posthog: PostHog
+  amplitude: Amplitude
+  mixpanel: Mixpanel
+  google-analytics: Google Analytics
+  heap: Heap
+  plausible: Plausible
+  statsig: Statsig
+  bigquery: BigQuery
+  snowflake: Snowflake
+  stripe: Stripe
+  gmail: Gmail
+  outlook: Outlook
+  resend: Resend
+examplePrompts:
+  - How did our key metrics do last week?
+  - Why did activation drop on Tuesday? Break it down by platform.
+  - Send the metrics digest to #product every Monday at 9.
+  - Add trial-to-paid conversion to the weekly digest.
