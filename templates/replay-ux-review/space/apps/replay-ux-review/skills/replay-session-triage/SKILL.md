@@ -44,4 +44,4 @@ For each problem write the kind, a headline of eight words or fewer naming the c
 
 Ask for video only where seeing the screen would change a conclusion: whether any feedback, spinner or error appeared after an action, a layout or visibility problem (something off-screen, covered or unreadable), or what the user was looking for during a long pause or a back-and-forth. Write each as a question with its time range in recording seconds, such as "0:14–0:22: does anything appear after Pay now is clicked?". A session whose problems are already proven by an error needs no video.
 
-Keep the per-session result (problems, video questions, replay link) for `replay-vision-check` and `replay-issue-filing`, and add the session ID to `replay-ux-review/reviewed.md` once its review ends.
+Keep the per-session result (problems, video questions, replay link) for `replay-video-check` and `replay-issue-filing`, and add the session ID to `replay-ux-review/reviewed.md` once its review ends.

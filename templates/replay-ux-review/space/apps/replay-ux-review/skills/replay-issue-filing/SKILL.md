@@ -19,6 +19,6 @@ Search the repository's issues, open and closed, for the key, the headline's mai
 
 ## 4. Report or file
 
-Report in the chat, or the saved destination, at most five findings, each with: kind, headline, sessions affected, what the user did and what happened with the replay links at those moments, the likely cause with file and line, and a suggested fix in one sentence. End with what was reviewed (sessions triaged, watched, skipped) and the credits spent.
+Report in the chat, or the saved destination, at most five findings, each with: kind, headline, sessions affected, what the user did and what happened with the replay links at those moments, the likely cause with file and line, and a suggested fix in one sentence. End with what was reviewed: sessions triaged, sessions watched, and sessions that stayed text-only with the reason.
 
 File an issue only when `replay-ux-review/memory.md` has a filing rule and the finding meets it (for example, a bug in two or more sessions). Format it: title `[UX] <headline>`, body with the evidence and links, likely cause, suggested fix, and the finding key, and the saved labels. Never include emails, names, typed values or person IDs. Record each finding, its key, sessions, dates and issue link in `replay-ux-review/findings.md`.
