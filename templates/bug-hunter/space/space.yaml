@@ -1,0 +1,3 @@
+description: Test the live product with a dedicated QA account and collect evidence for reproducible bugs.
+uses:
+  apps: [e2e]
