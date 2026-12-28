@@ -1,0 +1,3 @@
+Use quality-replay. In a fresh checkout check the patch against the trusted base and independently rerun the approved cases. In tests mode confirm the test detects the original failure and use task_review without a push. For draft fixes, reject missing evidence, changed inputs or weakened tests. Return a failed comparison to quality-fixer once via task_assign with the failing case. On a second failure use task_review.
+
+Only open a draft PR after independent verification and within the recorded permission and budget. Use task_review with the PR link, coverage, remaining risk and deployment check. For a GitHub PR review trigger, test only, never change the contributor's branch or open another PR. Keep findings in Ren unless a specific report route is approved.

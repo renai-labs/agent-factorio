@@ -1,0 +1,17 @@
+categories:
+  usecases: [engineering, product, support]
+worksWith:
+  langfuse: Langfuse
+  posthog: PostHog
+  sentry: Sentry
+  braintrust: Braintrust
+  datadog: Datadog
+  langsmith: LangSmith
+  supabase: Supabase
+  github: GitHub
+  slack: Slack
+examplePrompts:
+  - Check whether our support agent confirms refunds when the tool fails.
+  - Help me add Langfuse and verify the first trace.
+  - Compare this prompt change against last week's failed conversations.
+  - Build a dashboard of pass rates and unknown results.
