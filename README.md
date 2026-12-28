@@ -12,7 +12,13 @@ templates/<slug>/
   listing/                     listing.yaml (categories, examplePrompts), page.mdx (title, description, body)
                                and an optional cover: cover.svg, .png, .jpg or .webp, under 2 MiB, 4:3
   onboarding/<slug>.md         a task for an agent: title and agent in frontmatter, then what to ask and how to apply it
+  assets/<file>                optional large files a skill downloads at run time, up to 20 MiB each
 ```
+
+Ren reads the whole catalog, every template's skills included, only up to 2 MiB, so a large file a skill needs, such as
+a bundled tool, goes in `assets/`. The sync uploads it to `https://cdn.useren.ai/templates/assets/<slug>/<sha256>/<file>`
+as a download (never served as a page). The template pins that sha256 in `space/`, and the skill checks it after
+downloading; the compile script fails when an asset's sha256 is pinned nowhere.
 
 A `cover.svg` is served as-is, so the compile script rejects one with a script, an `on*` attribute, `<foreignObject>`, `<iframe>`, `<embed>`, `<object>`, a `javascript:` URL, a DOCTYPE, or an `href`, `url()` or `@import` that points outside the file (only `#fragment` is allowed).
 

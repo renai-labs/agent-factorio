@@ -1,0 +1,5 @@
+repository:
+  kind: github
+  purpose: The product's code. The reviewer finds where each problem comes from and files issues here after you approve.
+  agent: replay-reviewer
+  fallback: false

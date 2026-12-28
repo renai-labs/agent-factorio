@@ -1,0 +1,10 @@
+weekly-replay-review:
+  name: Weekly replay review
+  agent: replay-reviewer
+  cron: "0 8 * * 1"
+  timeZone: UTC
+  enabled: false
+  message: >-
+    Review last week's session replays as your instructions say: pick sessions within the saved budget, triage them,
+    check the flagged ones on video, group what you found with replay-ux-review/findings.md, and report or file by the
+    saved rules. Never review a session twice. Say plainly when nothing new turned up.
