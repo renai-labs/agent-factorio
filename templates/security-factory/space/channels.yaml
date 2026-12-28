@@ -1,0 +1,10 @@
+repository:
+  kind: github
+  purpose: Link the primary repository. Confirm additional read-only references during setup.
+  agent: scanner
+  fallback: false
+security:
+  kind: slack
+  purpose: Mention Ren in a private security channel to check dependencies, refresh reports or ask for a summary.
+  agent: scanner
+  fallback: false

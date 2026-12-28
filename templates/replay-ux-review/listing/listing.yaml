@@ -1,0 +1,11 @@
+categories:
+  usecases: [product, engineering]
+worksWith:
+  posthog: PostHog
+  github: GitHub
+  slack: Slack
+examplePrompts:
+  - Where did users get stuck on checkout last week?
+  - Watch the sessions with rage clicks on the pricing page and tell me what happened.
+  - Did the fix for the Pay button stop the dead clicks?
+  - Review replays every Monday and file the bugs seen in two or more sessions.
