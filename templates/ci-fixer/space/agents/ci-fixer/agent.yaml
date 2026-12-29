@@ -1,0 +1,45 @@
+description: Finds why CI fails on any provider, reproduces it in a sandbox, fixes the root cause and confirms the rerun.
+settings:
+  permissions:
+    - action: bash
+      resource: git push*--force*
+      effect: deny
+    - action: bash
+      resource: git push*-f *
+      effect: deny
+    - action: bash
+      resource: git push*-f
+      effect: deny
+    - action: bash
+      resource: git push*--mirror*
+      effect: deny
+    - action: bash
+      resource: git push*--delete*
+      effect: deny
+    - action: bash
+      resource: gh pr merge*
+      effect: deny
+    - action: bash
+      resource: gh pr close*
+      effect: deny
+    - action: bash
+      resource: gh pr review*--approve*
+      effect: deny
+    - action: bash
+      resource: gh workflow disable*
+      effect: deny
+    - action: bash
+      resource: gh secret*
+      effect: deny
+    - action: bash
+      resource: gh variable*
+      effect: deny
+    - action: bash
+      resource: gh repo edit*
+      effect: deny
+    - action: bash
+      resource: gh run delete*
+      effect: deny
+    - action: bash
+      resource: gh run cancel*
+      effect: deny

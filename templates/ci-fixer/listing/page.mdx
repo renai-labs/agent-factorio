@@ -1,0 +1,6 @@
+---
+title: CI Fixer
+description: Find why builds fail, fix broken and flaky tests, and keep pull requests ready to merge.
+---
+
+Share a failing pull request or connect a repository. The fixer reads the failed job on whichever CI runs it: GitHub Actions on any runner, GitLab CI, CircleCI, Buildkite, Jenkins, Azure Pipelines and more. It compares the failure with the main branch, then reproduces it in a sandbox and fixes the cause. For a flaky test, it measures how often the test fails before and after the fix. Choose whether it only diagnoses, asks before pushing, or pushes verified fixes itself. It never merges, skips tests or hides a failure. It can start the moment a build fails, from GitHub Actions or your CI's webhook, or check every 30 minutes instead.

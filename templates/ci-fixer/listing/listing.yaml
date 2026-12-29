@@ -1,0 +1,21 @@
+categories:
+  usecases: [engineering]
+worksWith:
+  github: GitHub
+  gitlab: GitLab
+  circleci: CircleCI
+  buildkite: Buildkite
+  jenkins: Jenkins
+  azure-devops: Azure DevOps
+  bitbucket: Bitbucket
+  bitrise: Bitrise
+  codemagic: Codemagic
+  harness: Harness
+  trunk: Trunk
+  slack: Slack
+examplePrompts:
+  - Why is CI failing on PR 482? Fix it if it's our change.
+  - The checkout test fails about one run in five. Find out why and fix it properly.
+  - Is this failure new, or is main already broken?
+  - Our Buildkite e2e job keeps timing out. Is it the code or the runner?
+  - Address the review comments on my PR and tell me what still blocks the merge.

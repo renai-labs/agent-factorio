@@ -1,0 +1,11 @@
+check-failing-ci:
+  name: Check for failing CI
+  agent: ci-fixer
+  cron: "*/30 * * * *"
+  timeZone: UTC
+  enabled: false
+  message: >-
+    Verify this timed run with ci-diagnosis/monitoring.md. Check only the approved repositories and pull
+    requests for new failing checks since the last complete pass, on whichever CI provider runs them.
+    Skip failures already handled at the same commit. Diagnose and fix eligible failures under the saved
+    authority, stop at the batch limit and report only changes that need attention.
