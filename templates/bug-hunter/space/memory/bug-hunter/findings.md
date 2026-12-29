@@ -1,6 +1,13 @@
 # Findings
 
-For each fingerprint keep the stable ID, observed symptom, impact, first and last seen,
-affected builds, independent attempts, state, private evidence path and delivery receipts.
-Record owner corrections, accepted behaviour and any expiration condition.
-Never store credentials, account identifiers or raw page content here.
+## Bugs
+
+None yet. One line for each: date, severity, page, what happens, state (open or fixed), link.
+
+## Not bugs
+
+None yet. What the team said is intended, with the reason.
+
+## Covered
+
+None yet. Each flow with the date of its last hunt, then what is not tested yet and why.

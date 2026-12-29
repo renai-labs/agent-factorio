@@ -1,1 +1,1 @@
-Bug Hunter keeps its setup and checkpoints under bug-hunter/. Start with bug-hunter/memory.md.
+Bug Hunter keeps its memory in `bug-hunter/`. Read `bug-hunter/memory.md` first.

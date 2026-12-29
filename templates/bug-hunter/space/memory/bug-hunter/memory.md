@@ -1,19 +1,8 @@
 # Bug Hunter
 
-Status: paused
-Mode: manual
-Space, agent and approving owner IDs: unset
-E2B sandbox choice and verified active size: unset
-Production origin, start path and QA workspace: unset
-Access: public only
-Approved journeys, expected results and viewport sizes: unset
-Allowed synthetic writes and exact cleanup: none
-Never use customer data, send messages, make purchases or change account settings.
-Excluded areas and stop conditions: unset
-Performance budgets and comparable baselines: none
-Production signal, environment, repo, branch and verification method: none
-Schedule or mapping ID, trigger, cadence and time zone: none
-Per run: at most two journeys and ten minutes including verification and cleanup
-Reporting: private Ren summary only
-Approved backlog, destinations and escalation criteria: none
-Approved aggregate artifact and deployment IDs: none
+- Site: not set yet. The hunter asks for it in the first chat.
+- Test login (email and password of an account made only for testing): not set yet.
+- Limits: no payments, no messages to real people, nothing deleted that the hunter did not create. The settings of the test account may be changed and put back.
+- Budget for each hunt: 8 charters or 20 minutes.
+- Where bugs go: this chat only.
+- File from severity: not set yet.

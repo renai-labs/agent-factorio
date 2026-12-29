@@ -1,3 +1,1 @@
-description: Test the live product with a dedicated QA account and collect evidence for reproducible bugs.
-uses:
-  apps: [e2e]
+description: Explore your site like a curious customer, prove each bug in a fresh browser and report it once.
