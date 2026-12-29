@@ -1,0 +1,21 @@
+quality-scan:
+  name: Check new conversations
+  agent: quality-monitor
+  cron: "10 * * * *"
+  timeZone: UTC
+  enabled: false
+  message: >-
+    Verify the scheduled job and scope in quality.md. Use quality-sources and quality-eval
+    to grade completed updates. Reconcile open findings, report stale data and check
+    approved alert conditions. Use quality-dashboard after a successful scan only if enabled.
+quality-digest:
+  name: Daily quality report
+  agent: quality-monitor
+  cron: "40 8 * * *"
+  timeZone: UTC
+  enabled: false
+  message: >-
+    Verify the job and scope in quality.md. Compare the last two complete UTC days from
+    the approved results, include coverage and recurring failures, and suggest one new
+    check if supported by evidence. Review deployed fixes. Use quality-dashboard delivery
+    rules. Do not advance source cursors, change rules or start repairs.

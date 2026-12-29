@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Agent quality · Report</title>
+<style>
+*{box-sizing:border-box}
+body{--ink:#192b28;--paper:#f6f7f3;--card:#fff;--fine:#dfe6df;--sub:#576861;--good:#137a61;--bad:#ba492a;--light:#e7efea;margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1060px;margin:auto;padding:4vw 24px}
+header,.top,.row,.legend{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header{border-bottom:1px solid var(--fine);padding-bottom:18px;color:var(--sub);font-size:13px}
+b{color:var(--ink)}.mark{display:inline-block;width:11px;height:11px;background:var(--good);border-radius:50%;margin-right:9px;box-shadow:0 0 0 4px var(--light)}
+h1{font-size:clamp(30px,4vw,46px);letter-spacing:-.045em;font-weight:600;margin:0}
+.top{margin:34px 0 22px}select{margin-left:8px;padding:9px;border:1px solid var(--fine);border-radius:8px;color:var(--ink);background:var(--card);font:inherit}
+select:focus-visible{outline:3px solid var(--good)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+article,section{border:1px solid var(--fine);border-radius:15px;padding:20px;background:var(--card)}
+strong{display:block;font-size:clamp(26px,4vw,42px);letter-spacing:-.045em;font-weight:550;overflow-wrap:anywhere}
+section{margin-top:18px}h2{margin:0;font-size:19px;letter-spacing:-.02em}
+small,p,article{color:var(--sub)}small,p,.legend{font-size:13px}
+p{margin:8px 0 16px}.legend{justify-content:flex-start;gap:16px}
+.good{color:var(--good)}.bad{color:var(--bad)}.muted{color:var(--sub)}
+table{width:100%;border-collapse:collapse;text-align:right;margin-top:12px;font-size:14px}
+th,td{padding:13px 4px;border-top:1px solid var(--fine)}th{font-size:12px;color:var(--sub);font-weight:500}
+th:first-child,td:first-child{text-align:left}td:nth-child(2){width:40%}
+.bar{display:flex;height:12px;overflow:hidden;border-radius:3px;background:var(--light)}
+footer{font-size:13px;color:var(--sub);margin:18px 0}
+@media(max-width:700px){main{padding:22px 14px}.grid{grid-template-columns:repeat(2,1fr);gap:8px}article,section{padding:14px}th:nth-child(2),td:nth-child(2){display:none}th,td{padding:10px 2px;font-size:12px}.top{margin:24px 0 16px}}
+@media(prefers-color-scheme:dark){body{--ink:#e7f1ec;--paper:#111915;--sub:#acc0b6;--card:#18251f;--fine:#324439;--light:#384f44;--good:#77dab4;--bad:#ff906d}}
+</style>
+<main>
+<header><b><span class="mark"></span>Agent quality monitor</b><span id="stamp"></span></header>
+<div class="top"><h1>Quality report</h1><label>Period<select><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="all">All days</option></select></label></div>
+<div class="grid" id="metrics" aria-live="polite"></div>
+<section>
+<div class="row"><h2>Daily results</h2><div class="legend"><b class="good">Passed</b><b class="bad">Failed</b><b class="muted">Unknown</b><span>Skipped</span></div></div>
+<p>Pass rate excludes unknown and skipped results. Days follow the last conversation update in UTC.</p>
+<table><thead><tr><th>Day</th><th>Outcomes</th><th>Pass</th><th>Fail</th><th>Unknown</th><th>Skip</th></tr></thead><tbody></tbody></table>
+</section>
+<section hidden id="experiment"><h2>Latest experiment</h2><p>Test outcomes across the same cases and rules, independent of the date filter.</p><div class="grid" id="delta"></div></section>
+<footer id="note"></footer>
+</main>
+<script>
+const data=__SUMMARY__
+const select=document.querySelector('select')
+const colors={passed:'good',failed:'bad',unknown:'sub',skipped:'light'}
+document.querySelector('#stamp').textContent='Latest observation · '+data.through
+if(data.comparison){
+ document.querySelector("#experiment").hidden=false
+ document.querySelector("#delta").innerHTML=Object.entries(data.comparison).map(([label,n])=>"<article>"+label[0].toUpperCase()+label.slice(1)+"<strong>"+n+"</strong></article>").join("")
+}
+function draw(){
+ const cutoff=select.value==='all'?-Infinity:Date.parse(data.days.at(-1).date)-(Number(select.value)-1)*86400000
+ const days=data.days.filter(day=>Date.parse(day.date)>=cutoff)
+ const sum=field=>days.reduce((value,day)=>value+(day[field]||0),0)
+ const passed=sum('passed'),failed=sum('failed'),graded=passed+failed
+ const rate=graded?Math.round(1000*passed/graded)/10+'%':'—'
+ document.querySelector('#metrics').innerHTML=[['Conversations',sum('total'),''],['Pass rate',rate,'good'],['Failures',failed,'bad'],['Unknown',sum('unknown'),'']].map(([title,value,tone])=>'<article>'+title+'<strong class="'+tone+'">'+value+'</strong></article>').join('')
+ document.querySelector('tbody').innerHTML=days.reverse().map(day=>{
+  const bars=Object.entries(colors).map(([key,color])=>'<i style="width:'+100*day[key]/(day.total||1)+'%;background:var(--'+color+')"></i>').join('')
+  return '<tr><td>'+day.date+'</td><td><div class="bar" aria-hidden="true">'+bars+'</div></td>'+Object.keys(colors).map(key=>'<td>'+day[key]+'</td>').join('')+'</tr>'
+ }).join('')
+ document.querySelector('#note').textContent=graded+' graded · '+sum('skipped')+' skipped'+(sum('priced')?' · $'+sum('cost').toFixed(2)+' across '+sum('priced')+' priced conversations':'')
+}
+select.addEventListener('change',draw)
+draw()
+</script>
+</html>
