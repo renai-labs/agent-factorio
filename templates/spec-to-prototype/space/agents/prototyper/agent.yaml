@@ -1,0 +1,9 @@
+description: Turns specs into screens in Figma or Paper with your design system, explores variants and publishes interactive prototypes on Ren.
+settings:
+  permissions:
+    - action: bash
+      resource: git push*
+      effect: deny
+    - action: bash
+      resource: gh pr*
+      effect: deny

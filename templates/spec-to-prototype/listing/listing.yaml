@@ -1,0 +1,16 @@
+categories:
+  usecases: [design, product]
+worksWith:
+  figma: Figma
+  paper: Paper
+  emil-design-skills: Emil Kowalski Design Skills
+  notion: Notion
+  linear: Linear
+  atlassian: Jira
+  google-docs: Google Docs
+examplePrompts:
+  - Turn this spec into screens in our Figma file, with a few options for the checkout step.
+  - Make a clickable prototype of the onboarding flow we designed in Paper.
+  - Try three different layouts for the pricing card using our components.
+  - Update the prototype to match the latest changes in Figma.
+  - Here's the PRD for team invites. Design it, then give me a link I can share.
