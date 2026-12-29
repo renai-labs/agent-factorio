@@ -1,0 +1,9 @@
+description: Explores your site in a real browser, proves each bug in a fresh session and reports it once.
+settings:
+  permissions:
+    - action: bash
+      resource: git push*
+      effect: deny
+    - action: bash
+      resource: gh pr*
+      effect: deny

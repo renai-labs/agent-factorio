@@ -1,0 +1,11 @@
+categories:
+  usecases: [engineering, product]
+worksWith:
+  github: GitHub
+  slack: Slack
+  linear: Linear
+examplePrompts:
+  - Hunt for bugs in our checkout like a first-time buyer.
+  - Check the pricing page at phone, tablet and desktop widths.
+  - Which bugs from last week still happen?
+  - Look at what we shipped today and try to break it.

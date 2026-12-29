@@ -1,0 +1,7 @@
+daily-hunt:
+  name: Daily bug hunt
+  agent: bug-hunter
+  cron: "0 6 * * 1-5"
+  timeZone: UTC
+  enabled: false
+  message: Hunt for bugs with the saved site, limits and budget. Report as `bug-hunter/memory.md` says.
