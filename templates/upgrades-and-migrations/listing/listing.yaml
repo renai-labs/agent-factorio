@@ -1,0 +1,17 @@
+categories:
+  usecases: [engineering]
+worksWith:
+  github: GitHub
+  gitlab: GitLab
+  firecrawl: Firecrawl
+  parallel: Parallel
+  perplexity: Perplexity
+  context7: Context7
+  linear: Linear
+  atlassian: Jira
+examplePrompts:
+  - What's outdated or vulnerable in our main repo, and what should we upgrade first?
+  - Upgrade us from Django 4.2 to 5.2 and fix whatever breaks.
+  - Replace moment with date-fns across the frontend, one module at a time.
+  - Dependabot's React 19 PR is failing. Finish it.
+  - Move our services from Node 20 to Node 24 before it reaches end of life.

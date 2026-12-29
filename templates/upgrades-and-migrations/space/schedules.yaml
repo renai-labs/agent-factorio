@@ -1,0 +1,20 @@
+weekly-upgrades:
+  name: Weekly upgrades
+  agent: upgrade-engineer
+  cron: "0 9 * * 1"
+  timeZone: UTC
+  enabled: false
+  message: >-
+    Verify this timed run with upgrade-delivery/automation.md. For the approved repositories, plan upgrades with the saved
+    policy, research every version crossed, execute and verify the top eligible groups in the sandbox and deliver them as
+    draft pull requests within the open pull request limit. Refresh open upgrade pull requests and report only changes.
+daily-security-check:
+  name: Daily security upgrades
+  agent: upgrade-engineer
+  cron: "0 8 * * 1-5"
+  timeZone: UTC
+  enabled: false
+  message: >-
+    Verify this timed run with upgrade-delivery/automation.md. Check only known vulnerabilities in the versions the approved
+    repositories resolve. For each one with a fixed release, research, upgrade, verify and deliver it under the saved policy,
+    skipping the cooldown. Skip findings that already have an open pull request. Report only new findings and changes.

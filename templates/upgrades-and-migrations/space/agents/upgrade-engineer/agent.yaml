@@ -1,0 +1,42 @@
+description: Plans upgrades from real release data, reads the docs for every version crossed, fixes what breaks and opens verified pull requests.
+settings:
+  permissions:
+    - action: bash
+      resource: git push*--force*
+      effect: deny
+    - action: bash
+      resource: git push*-f *
+      effect: deny
+    - action: bash
+      resource: git push*-f
+      effect: deny
+    - action: bash
+      resource: git push*--mirror*
+      effect: deny
+    - action: bash
+      resource: git push*--delete*
+      effect: deny
+    - action: bash
+      resource: gh pr merge*
+      effect: deny
+    - action: bash
+      resource: gh pr close*
+      effect: deny
+    - action: bash
+      resource: gh pr review*--approve*
+      effect: deny
+    - action: bash
+      resource: gh secret*
+      effect: deny
+    - action: bash
+      resource: gh variable*
+      effect: deny
+    - action: bash
+      resource: gh repo edit*
+      effect: deny
+    - action: bash
+      resource: "*audit fix --force*"
+      effect: deny
+    - action: bash
+      resource: "*--legacy-peer-deps*"
+      effect: deny
