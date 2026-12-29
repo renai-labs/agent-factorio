@@ -5,7 +5,7 @@ description: Reconcile merges, releases and production deployments across approv
 
 ## Which changes belong?
 
-Read `memory.md`, `products.md` and `release-history.md` using this space's ID. For automatic setup see `events.md`. Use only the selected tools and projects. Resolve each component's branch or tag to a full commit ID once per run. Record the IDs you compared. Never substitute the latest branch head for a release revision.
+Read `release-notes/memory.md`, `release-notes/products.md` and `release-notes/release-history.md` using this space's ID. For automatic setup see `events.md`. Use only the selected tools and projects. Resolve each component's branch or tag to a full commit ID once per run. Record the IDs you compared. Never substitute the latest branch head for a release revision.
 
 | Request or rule | End of range | Edition identity |
 | --- | --- | --- |

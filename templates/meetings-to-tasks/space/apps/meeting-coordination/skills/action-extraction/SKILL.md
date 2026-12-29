@@ -3,7 +3,7 @@ name: action-extraction
 description: Find explicit commitments, verify owners and resolve deadlines relative to the actual meeting date and timezone.
 ---
 
-Use `transcript-analysis` and `participants.md`. For each concrete future action capture the verb, deliverable, project, original occurrence, evidence timestamp or paragraph, speaker, accepting person, due phrase, timezone, dependencies and any later amendment. Phrase the title as an action. Use the smallest verifiable definition of done supported by the conversation. Do not add imagined requirements.
+Use `transcript-analysis` and `meetings-to-tasks/participants.md`. For each concrete future action capture the verb, deliverable, project, original occurrence, evidence timestamp or paragraph, speaker, accepting person, due phrase, timezone, dependencies and any later amendment. Phrase the title as an action. Use the smallest verifiable definition of done supported by the conversation. Do not add imagined requirements.
 
 ## Who committed?
 

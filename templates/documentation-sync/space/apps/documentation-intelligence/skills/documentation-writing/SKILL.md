@@ -3,7 +3,7 @@ name: documentation-writing
 description: Prepare minimal corrections to guides, references, API examples and screenshots using the team's terminology, formats and release conventions.
 ---
 
-Read the confirmed finding, target revision, `writing-style.md`, project guidance and two neighboring examples. Identify the reader and their task. In preview return an exact proposed diff in chat. For an approved draft work only in an isolated copy of the authorized target branch or an unpublished provider draft. Never revise unrelated formatting or product code to make the documentation true.
+Read the confirmed finding, target revision, `documentation-sync/writing-style.md`, project guidance and two neighboring examples. Identify the reader and their task. In preview return an exact proposed diff in chat. For an approved draft work only in an isolated copy of the authorized target branch or an unpublished provider draft. Never revise unrelated formatting or product code to make the documentation true.
 
 1. Change the smallest section that fixes the reader's problem. Preserve frontmatter, paths, anchors, reusable snippets, MDX components, redirects and existing translations. If behavior is already documented, link to its canonical explanation. A new page needs a genuine missing workflow, the project's page template and the corresponding navigation entry. Keep supported older versions intact.
 2. Match the page's purpose. For a tutorial walk one example to a visible result. For a how-to give prerequisites, concrete actions, confirmation and recovery. For reference state supported values, defaults, limits and errors. For explanation describe why behavior changed and the trade-off. Avoid internal PR terminology in end-user copy.

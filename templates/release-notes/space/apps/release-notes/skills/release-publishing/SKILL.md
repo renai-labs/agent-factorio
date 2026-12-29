@@ -3,7 +3,7 @@ name: release-publishing
 description: Deliver a saved edition under each destination's own policy, verify the result and recover interrupted sends without duplicate announcements.
 ---
 
-Read this space's settings, the stored edition and the pending delivery keys in `release-history.md`. Only deliver a complete, confirmed shipment or completed recap with a matching enabled route. Re-read its policy before every write. A preview, a private draft or an unverified release cannot be published.
+Read this space's settings, the stored edition and the pending delivery keys in `release-notes/release-history.md`. Only deliver a complete, confirmed shipment or completed recap with a matching enabled route. Re-read its policy before every write. A preview, a private draft or an unverified release cannot be published.
 
 ## One route at a time
 

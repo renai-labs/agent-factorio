@@ -5,6 +5,8 @@ description: Rank recurring problems by distinct customer reach, severity, growt
 
 Use the owner's saved priorities and the current taxonomy version. Use `feedback-management` to run its `scripts/feedback.py` in preview mode with a JSON window. Use calendar dates at local midnight, inclusive start and exclusive end. Supply `prior` only for a comparable previous period. Weekly runs cover the previous completed local week and the week before; monthly runs use whole local calendar months. For a rolling or custom interval name the exact dates. A query is read-only.
 
+In the first draft show `raw_mentions` (includes forwards), `mentions` (after deduplication), distinct known accounts and unmatched observations separately. Only confirmed billing evidence or an explicit user mapping supports `paid` or `free` in the customer plan field. Leave other plans unknown, including named tiers without a verified mapping. Never infer revenue from company identity or count unidentified mentions as distinct paying accounts. If Python is unavailable, use the same counting rules directly on bounded samples. Without a tracker read, related tickets are unchecked.
+
 ```json
 {
   "window":{"prior":"2026-11-02","start":"2026-11-09","end":"2026-11-16","zone":"Europe/Berlin","cadence":"weekly","comparable":true},

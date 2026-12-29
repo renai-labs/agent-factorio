@@ -91,7 +91,59 @@ async function cover(slug: string, listingDir: string) {
   return `${assets}/templates/covers/${file}`
 }
 
+interface Skill { readonly instructions: string; readonly files: Record<string, string> }
+interface App { readonly name: string; readonly skills: Record<string, Skill> }
+interface Agent { readonly isSubagent: boolean; readonly settings: { readonly instructions?: string } }
+interface Task { readonly title: string; readonly agent: string; readonly description: string }
+
+// A template keeps its memory in one folder, so it never meets another template's files. The root memory.md only points
+// there: Ren needs one, and gives it to every chat of a new space. A template that needs a space of its own may keep all
+// its files at the root instead; nothing adds those to a space that exists.
+function memoryOf(slug: string, files: Record<string, string>) {
+  const own = Object.entries(files).filter(([path]) => path.startsWith(`${slug}/`))
+  const outside = Object.keys(files).filter((path) => path !== "memory.md" && !path.startsWith(`${slug}/`))
+  if (own.length && outside.length) throw new Error(`${slug}: put memory files in space/memory/${slug}/: ${outside.join(", ")}`)
+  if (own.length && !Object.hasOwn(files, `${slug}/memory.md`)) throw new Error(`${slug}: space/memory/${slug}/ needs memory.md`)
+  if (own.length && !files["memory.md"]?.includes(`${slug}/memory.md`)) throw new Error(`${slug}: point to ${slug}/memory.md in space/memory/memory.md`)
+  return own
+}
+
+// An agent sees a skill's files only once it uses the skill's folder, so SKILL.md has to lead to each of them.
+function unnamedFiles(skill: Skill) {
+  const named = new Set<string>()
+  const read = (text: string) => {
+    for (const [path, content] of Object.entries(skill.files)) {
+      if (named.has(path) || !text.includes(path.split("/").at(-1) ?? path)) continue
+      named.add(path)
+      read(content)
+    }
+  }
+  read(skill.instructions)
+  return Object.keys(skill.files).filter((path) => !named.has(path))
+}
+
+// Ren adds no memory to a space that exists, so the first onboarding task does it.
+const memoryStep = (files: ReadonlyArray<readonly [string, string]>) =>
+  [
+    "## Before the first question",
+    "",
+    "Check this space's memory for the files below. Create each missing one with `memory_write`, this space's `spaceId` and mode `create`, with exactly the text in its block. Keep a file that exists. Do not mention this step unless it fails.",
+    ...files.flatMap(([path, content]) => ["", `\`${path}\``, "", "~~~~markdown", content.trim(), "~~~~"]),
+  ].join("\n")
+
+// What an agent has to know about how Ren installed it. It is the same for every template, so no template repeats it.
+function installNotes(name: string, agent: Agent, template: { slug: string; tasks: Task[]; hasSkills: boolean; hasMemory: boolean }) {
+  const first = template.tasks[0]
+  const leads = first?.agent === name
+  return [
+    ...(leads ? [`- When someone asks you to set up, find these tasks in this space with \`task_list\`, read each with \`task_get\` and do them in this order, marking each done: ${template.tasks.map((task) => `“${task.title}”`).join(", ")}.`] : []),
+    ...(first && template.hasMemory && !agent.isSubagent ? [`- When \`${template.slug}/memory.md\` is missing from this space's memory, first add the files that the task “${first.title}” lists.`] : []),
+    ...(template.hasSkills ? ["- When a skill named in your instructions or in another skill is missing, use the one with the same name and a number, such as `name-2`. Ren adds the number when the organization already has the name."] : []),
+  ]
+}
+
 const templates = []
+const skills = new Map<string, string>()
 const source = join(root, "templates")
 for (const entry of (await readdir(source, { withFileTypes: true })).sort((a,b) => a.name.localeCompare(b.name))) {
   const slug = entry.name
@@ -111,14 +163,24 @@ for (const entry of (await readdir(source, { withFileTypes: true })).sort((a,b) 
   const header = decodePage(Bun.YAML.parse(page[1] ?? ""))
   const result = await InfraFolder.template(join(dir, "space"))
   if (result.kind !== "template") throw new Error(`${slug}: ${JSON.stringify(result.problems)}`)
+  const memory = memoryOf(slug, result.fragment.memory)
+  // Skill names are unique in an organization, so two templates with one name would rename one of them on install.
+  for (const app of Object.values(result.fragment.apps) as App[])
+    for (const [skill, content] of Object.entries(app.skills)) {
+      const owner = skills.get(skill)
+      if (owner) throw new Error(`${slug}: skill ${skill} is also in ${owner}; give it a name unique to this template`)
+      skills.set(skill, slug)
+      const lost = unnamedFiles(content)
+      if (lost.length) throw new Error(`${slug}: name every file of skill ${skill} in its SKILL.md, or in a file it names: ${lost.join(", ")}`)
+    }
   // An install into a new space names the space after the template, and Ren refuses an app named like its space.
   const spaceName = header.title.trim().toLowerCase()
-  for (const app of Object.values((result.fragment as { apps?: Record<string, { name: string }> }).apps ?? {}))
+  for (const app of Object.values(result.fragment.apps) as App[])
     if (app.name.trim().toLowerCase() === spaceName)
       throw new Error(`${slug}: the app "${app.name}" has the template's title; a new space gets that name and Ren refuses an app named like its space`)
   await publishAssets(slug, dir)
   const onboardingDir = join(dir, "onboarding")
-  const onboarding: Record<string, unknown> = {}
+  const onboarding: Record<string, Task> = {}
   const tasks = await readdir(onboardingDir, { withFileTypes: true }).catch(() => [])
   for (const task of tasks.toSorted((a, b) => a.name.localeCompare(b.name))) {
     const name = /^([a-z0-9]+(?:-[a-z0-9]+)*)\.md$/u.exec(task.name)?.[1]
@@ -127,12 +189,24 @@ for (const entry of (await readdir(source, { withFileTypes: true })).sort((a,b) 
     if (!file) throw new Error(`${slug}: onboarding/${task.name} needs YAML frontmatter`)
     onboarding[name] = { ...Bun.YAML.parse(file[1] ?? ""), description: file[2]?.trim() ?? "" }
   }
+  const first = Object.keys(onboarding)[0]
+  if (memory.length && !first) throw new Error(`${slug}: a template with memory needs an onboarding task, which adds it to a space that exists`)
+  if (memory.length && first) onboarding[first] = { ...onboarding[first], description: `${onboarding[first].description}\n\n${memoryStep(memory)}` }
+  const about = { slug, tasks: Object.values(onboarding), hasSkills: Object.keys(result.fragment.apps).length > 0, hasMemory: memory.length > 0 }
+  const agents = Object.fromEntries(
+    (Object.entries(result.fragment.agents) as [string, Agent][]).map(([name, agent]) => {
+      const notes = installNotes(name, agent, about)
+      if (!notes.length) return [name, agent]
+      const instructions = [agent.settings.instructions?.trim(), "## How Ren installed you", notes.join("\n")].filter(Boolean).join("\n\n")
+      return [name, { ...agent, settings: { ...agent.settings, instructions } }]
+    }),
+  )
   const compiled = Schema.decodeUnknownSync(Template.Entry, strict)({
     slug,
     publisher: "ren",
     name: header.title,
     description: header.description,
-    fragment: Schema.encodeSync(Template.Fragment)(result.fragment),
+    fragment: Schema.encodeSync(Template.Fragment)({ ...result.fragment, agents }),
     listing: {
       ...meta,
       body: page[2]?.trim() || null,

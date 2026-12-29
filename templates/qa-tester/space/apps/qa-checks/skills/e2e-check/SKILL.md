@@ -7,7 +7,7 @@ description: Tests a pull request's change in its preview deployment with agent-
 
 ## Boundaries
 
-Test only the preview deployment, with the test login from space memory. Never use a real customer account, contact real users, or make real payments. Keep passwords and session data out of the evidence.
+Test only the preview deployment, with the test login from `qa-tester/memory.md` in space memory. Never use a real customer account, contact real users, or make real payments. Keep passwords and session data out of the evidence.
 
 ## Check
 

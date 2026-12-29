@@ -16,7 +16,7 @@ URL = 'https://example.org/pricing'
 
 def price(amount='49', **options):
     return dict(kind='price', key='pro', topic='pricing', url=URL, value=amount,
-                basis=dict(dict(currency='USD', months=1, market='US', unit='seat'), **options))
+                basis=dict(dict(currency='USD', months=1, market='US', unit='seat', seats=10, billing='monthly'), **options))
 
 
 def feature(value='beta'):
@@ -66,9 +66,9 @@ class Watch(unittest.TestCase):
     def test_never_compare_different_billing_currency_market_or_unit(self):
         self.run_watch(capture(1, price()))
         variants = [price('480', months=12), price('39', market='CA'), price('43', currency='CAD'),
-                    price('125', unit='team')]
+                    price('125', unit='team'), price('8.48', seats=300), price('49', billing='upfront')]
         self.assertFalse(self.run_watch(capture(2, *variants))['changes'])
-        self.assertEqual(len(self.rows('pricing.csv')), 5)
+        self.assertEqual(len(self.rows('pricing.csv')), 7)
         annual, = self.run_watch(capture(3, price('360', months=12)))['changes']
         self.assertEqual((annual['before'], annual['after'], annual['percent']), ('480', '360', '-25.00'))
         self.assertEqual(next(r for r in self.rows('pricing.csv') if r['value'] == '360')['monthly'], '30')
@@ -120,7 +120,8 @@ class Watch(unittest.TestCase):
     def test_conflicts_invalid_evidence_and_stale_reads_fail_before_writing(self):
         self.run_watch(capture(2, price()))
         before = {p: p.read_bytes() for p in self.root.rglob('*.csv')}
-        for batch in [capture(2, price('39')), capture(1, price()), capture(3, price('NaN')),
+        for batch in [capture(3, price(seats=0)), capture(3, price(billing='unknown')),
+                      capture(2, price('39')), capture(1, price()), capture(3, price('NaN')),
                       capture(3, price('-1')), capture(3, price(), price('29')), capture(3, price(), company='../wrong'),
                       capture(3, dict(feature(), url=URL+'?token=private')), dict(capture(3, price()), status='blocked'),
                       dict(capture(3, price()), at='2026-11-03T10:00:00')]:

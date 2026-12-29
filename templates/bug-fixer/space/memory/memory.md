@@ -1,3 +1,1 @@
-# Bug Fixer
-
-- PostHog project: not set yet. The fixer asks for it in the first chat.
+Bug Fixer keeps its memory in `bug-fixer/`. Read `bug-fixer/memory.md` first.

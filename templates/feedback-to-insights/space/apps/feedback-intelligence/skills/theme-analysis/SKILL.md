@@ -3,7 +3,7 @@ name: theme-analysis
 description: Build a team-specific taxonomy and reconcile feedback into stable themes, keeping cross-posts, distinct customers and emerging problems separate.
 ---
 
-Read `taxonomy.md`, `business-context.md` and this product's Drive theme index. A product area is where it happened, a type is what kind of feedback it was, and a theme is the recurring problem or desired outcome. Don't make these the same label.
+Read `feedback-to-insights/taxonomy.md`, `feedback-to-insights/business-context.md` and this product's Drive theme index. A product area is where it happened, a type is what kind of feedback it was, and a theme is the recurring problem or desired outcome. Don't make these the same label.
 
 ## Calibrate first
 

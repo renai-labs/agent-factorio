@@ -9,4 +9,4 @@ Ask the owner two questions:
 
 Open the file with Figma to check that you can read it. If you cannot, ask the owner to connect Figma with an account that can open the file.
 
-Save both answers in space memory, in `memory.md`, in place of "not set yet". Then tell the owner how to ask for a design: mention @renagent on an issue in the linked repository, or ask in a chat. Mark this task done.
+Save both answers in space memory, in `design/memory.md`, in place of "not set yet". Then tell the owner how to ask for a design: mention @renagent on an issue in the linked repository, or ask in a chat. Mark this task done.

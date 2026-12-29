@@ -46,7 +46,7 @@ def number(amount):
     return format(amount.normalize(), 'f')
 
 
-def normalize(fact):
+def normalize(fact, stored=False):
     kind = fact['kind']
     if kind not in TABLES or fact.keys() - {'kind', 'key', 'topic', 'value', 'url', 'date', 'basis'}:
         raise ValueError('Unknown fact type or fields.')
@@ -58,7 +58,17 @@ def normalize(fact):
     row = dict(kind=kind, key=slug(fact['key']), topic=slug(fact['topic']), value=value, url=fact['url'])
     if kind == 'price':
         basis = fact['basis']
-        if (set(basis) != {'currency', 'months', 'market', 'unit'} or not re.fullmatch('[A-Z]{3}', basis['currency'])
+        fields = {'currency', 'months', 'market', 'unit'}
+        # Historical snapshots without calculator inputs remain a separate baseline.
+        if not (stored and set(basis) == fields):
+            fields.add('billing')
+            if basis.get('billing') not in ('monthly', 'quarterly', 'yearly', 'upfront'):
+                raise ValueError('Verify the payment schedule before recording a price.')
+            if basis['unit'] == 'seat' or 'seats' in basis:
+                fields.add('seats')
+                if type(basis.get('seats')) is not int or basis['seats'] < 1:
+                    raise ValueError('Verify a positive seat count before recording a seat price.')
+        if (set(basis) != fields or not re.fullmatch('[A-Z]{3}', basis['currency'])
                 or type(basis['months']) is not int or basis['months'] not in (1, 3, 6, 12, 24, 36)):
             raise ValueError('Specify currency, term in months, market and unit.')
         for key in ('unit', 'market'):
@@ -81,12 +91,12 @@ def identity(fact):
     return fact['kind'], fact['key'], encode(fact.get('basis', {}))
 
 
-def check(data):
+def check(data, stored=False):
     if data.keys() - set(CHECK) or data['status'] not in STATUSES or type(data.get('baseline', False)) is not bool:
         raise ValueError('Invalid check metadata.')
     if not isinstance(data['facts'], list):
         raise ValueError('Supply a list of facts.')
-    facts = sorted((normalize(f) for f in data['facts']), key=identity)
+    facts = sorted((normalize(f, stored) for f in data['facts']), key=identity)
     if len(encode(facts)) > MAX_FIELD:
         raise ValueError('Split large checks into smaller streams.')
     if data['status'] != 'verified' and facts:
@@ -113,7 +123,7 @@ def load(root):
             for row in reader:
                 row['facts'] = json.loads(row['facts'])
                 row['baseline'] = json.loads(row['baseline'])
-                entry = check(row)
+                entry = check(row, stored=True)
                 key = entry['at'], entry['company'], entry['stream']
                 if key in checks or root / snapshot_path(entry) != path:
                     raise ValueError('Duplicate or misplaced snapshot.')

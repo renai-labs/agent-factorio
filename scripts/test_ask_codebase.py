@@ -44,10 +44,10 @@ class Citations(unittest.TestCase):
         self.assertEqual(self.cite()['url'], link + '#L2-L3')
         self.assertEqual(self.cite(end=2)['url'], link + '#L2')
 
-    def test_unknown_or_different_commit_never_produces_a_permalink(self):
+    def test_links_the_snapshot_prefix_and_refuses_a_different_commit(self):
         observed = self.cite(commit=None)
         self.assertEqual(observed['revision'], SHA[:12])
-        self.assertIsNone(observed['url'])
+        self.assertEqual(observed['url'], f'https://github.com/acme/web/blob/{SHA[:12]}/src/price%20%231%25.ts#L2-L3')
         for revision in ('main', SHA[:12], 'a' * 40):
             self.cite(commit=revision, valid=False)
 

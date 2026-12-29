@@ -151,13 +151,16 @@ def ranking(tables, data):
         if not isinstance(data.get(name, []), list) or not all(isinstance(v, str) and v for v in data.get(name, [])):
             raise ValueError('Supply segment and revenue band lists.')
     grouped = defaultdict(list)
+    raw = Counter()
     for row in tables['records'].values():
-        if row['duplicate_of'] or row['state'] != 'active':
+        if row['state'] != 'active':
             continue
         if window.get('theme_id') and row['theme_id'] != window['theme_id']:
             continue
         at = instant(row['observed_at'])
-        if (prior or start) <= at < end:
+        if start <= at < end:
+            raw[row['theme_id']] += 1
+        if not row['duplicate_of'] and (prior or start) <= at < end:
             grouped[row['theme_id']].append((at, row))
     releases = defaultdict(list)
     for ticket in tables['tickets'].values():
@@ -169,6 +172,7 @@ def ranking(tables, data):
         current = [r for at, r in entries if at >= start]
         ids = {r['customer_id'] for r in current if r['customer_id']}
         profiles = [tables['customers'].get((key,), {}) for key in ids]
+        plans = Counter(p.get('plan', '').casefold() for p in profiles)
         count = len(ids)
         previous = len({r['customer_id'] for at, r in entries if at < start and r['customer_id']})
         comparable = prior and all(r['customer_id'] for _, r in entries)
@@ -187,7 +191,10 @@ def ranking(tables, data):
                       strategy=int(theme['strategic']) / 3 if current else 0)
         score = sum(weight * scores[k] for k, weight in weights.items()) * 100 / sum(weights.values())
         results.append(dict(theme_id=theme_id, name=theme['name'], score=round(score, 1),
-                            mentions=len(current), customers=count, unmatched=sum(not r['customer_id'] for r in current),
+                            raw_mentions=raw[theme_id], mentions=len(current), customers=count,
+                            paying_customers=plans['paid'], free_customers=plans['free'],
+                            unknown_plan_customers=count - plans['paid'] - plans['free'],
+                            unmatched=sum(not r['customer_id'] for r in current),
                             previous_customers=previous if prior else None, trend=trend, severity=severity,
                             blockers=sum(r['severity'] == '3' for r in current),
                             churn_mentions=sum(r['churn'] == 'true' for r in current),

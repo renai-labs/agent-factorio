@@ -3,7 +3,7 @@ name: bug-reproduction
 description: Reproduce a reported failure in an isolated sandbox using local agent-browser for UI flows, or a minimal API, SDK or CLI test for non-browser bugs.
 ---
 
-Read the testable claim, supported version and `memory.md`. Decide **before** running what observable result confirms this specific failure and what a passing control looks like. A generic error, a screenshot from the reporter or a different failure does not confirm the claim.
+Read the testable claim, supported version and `bug-triage-and-reproduction/memory.md`. Decide **before** running what observable result confirms this specific failure and what a passing control looks like. A generic error, a screenshot from the reporter or a different failure does not confirm the claim.
 
 ## Start locally
 

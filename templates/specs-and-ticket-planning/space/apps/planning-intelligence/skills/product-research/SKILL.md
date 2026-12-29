@@ -3,7 +3,7 @@ name: product-research
 description: Check selected designs, product decisions, feedback, code and backlog records for facts, conflicts, gaps and work that already exists.
 ---
 
-Read the plan's scope and `product-context.md`. Use `connections.md` for access. Begin with direct links and the named project. Search only the sources relevant to this question. Do not require code access to plan a product change.
+Read the plan's scope and `specs-and-ticket-planning/product-context.md`. Use `connections.md` for access. Begin with direct links and the named project. Search only the sources relevant to this question. Do not require code access to plan a product change.
 
 1. **Current product:** confirm the workflow and vocabulary from available materials. Record the revision, date and section or frame. For designs, inspect the requested frames, component variants and transitions. Note missing loading, empty, error, accessibility or mobile behavior only where relevant. Keep proposed behavior separate from current behavior.
 2. **Feedback and discussions:** group by user problem, not requested feature. Collapse copies of the same report across threads. Distinguish observations, proposals and explicit decisions. If ranking themes, give the sample period, counts of independent reports and limits of the sample. Include dissent or contradictory examples. Never copy private transcripts or identify customers in a ticket.

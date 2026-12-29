@@ -25,4 +25,4 @@ bash scripts/browser.sh triage-a71b2c network requests --type xhr,fetch
 bash scripts/browser.sh triage-a71b2c close
 ```
 
-Verify files exist and show the claimed state. If recording, stop it before closing. Always close only your own named session. Explain how to start the app and navigate to the local path in the handoff; a loopback URL alone is not shareable evidence.
+Before counting an attempt, verify the server's health and a fresh page's ready state. Discard startup and reload races. Record the launcher, local origin and session used. Verify files exist and show the claimed state. If recording, stop it before closing. Always close only your own named session. Check shutdown using `agent-browser session list` only; a snapshot or other page probe can relaunch Chrome. Explain how to start the app and navigate to the local path in the handoff; a loopback URL alone is not shareable evidence.

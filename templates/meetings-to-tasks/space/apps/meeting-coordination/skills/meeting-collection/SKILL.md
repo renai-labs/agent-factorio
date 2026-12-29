@@ -3,7 +3,7 @@ name: meeting-collection
 description: Collect one authorized meeting from notes, transcripts, provider events or an approved schedule, with stable occurrence and revision tracking.
 ---
 
-Read the selected rule and `meeting-history.md` in this space. Use `connections.md` for source access and `events.md` for trigger setup. Confirm the source account, allowed occurrence or series and destination audience before reading content. Do not broaden the rule when a read fails.
+Read the selected rule and `meetings-to-tasks/meeting-history.md` in this space. Use `connections.md` for source access and `events.md` for trigger setup. Confirm the source account, allowed occurrence or series and destination audience before reading content. Do not broaden the rule when a read fails.
 
 ## Entry points
 

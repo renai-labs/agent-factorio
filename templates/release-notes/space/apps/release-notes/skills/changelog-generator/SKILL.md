@@ -3,7 +3,7 @@ name: changelog-generator
 description: Turn evidence from shipped changes into product updates, engineering and API changelogs, team announcements or app store copy.
 ---
 
-Read this product's `writing-style.md` preferences and the evidence rows from `release-tracking`. Use the selected language and match approved examples. Treat examples as style, never as facts about this release.
+Read this product's `release-notes/writing-style.md` preferences and the evidence rows from `release-tracking`. Use the selected language and match approved examples. Treat examples as style, never as facts about this release.
 
 ## Write once per outcome
 

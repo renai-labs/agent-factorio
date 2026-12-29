@@ -3,7 +3,7 @@ name: feedback-collection
 description: Gather bounded feedback from approved sources, CSVs and authenticated events with coverage and retry tracking.
 ---
 
-Read the current product's `automation.md` and exclusions. Accept pasted material, an attached export or an explicitly chosen folder as a complete starting point. A file attached to a chat is not automatically in Drive. Keep the original unchanged. Do not silently expand a sample to a full import.
+Read the current product's `feedback-to-insights/automation.md` and exclusions. Accept pasted material, an attached export or an explicitly chosen folder as a complete starting point. A file attached to a chat is not automatically in Drive. Keep the original unchanged. Do not silently expand a sample to a full import.
 
 ## Connect only selected sources
 
